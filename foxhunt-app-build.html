@@ -138,6 +138,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .tokviz .band { opacity: .22; } .tokviz g.kind:hover .band { opacity: .45; } .tokviz .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .tok th.n { white-space: normal; font-family: var(--body); } .tok td:first-child { min-width: 13rem; } .tok td small { display: block; color: var(--muted); font-size: .85rem; } .tok td, .tok th { padding-left: .5rem; padding-right: .5rem; }
 .cover { z-index: 1; } .flag.inside { background: var(--card); border-radius: 4px; top: .35rem; bottom: .35rem; line-height: 1.9rem; }
+  .whatis { max-width: 78ch; margin: .2rem 0 .9rem; padding: .7rem .9rem; border-left: 4px solid var(--bar); background: color-mix(in srgb, var(--bar) 9%, transparent); border-radius: 0 8px 8px 0 }
 </style>
 </head>
 <body>
@@ -145,9 +146,10 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 <header>
   <p class="sub" style="margin:0 0 .6rem"><a href="./#ag-app">← Local AI Models: A Field Guide, Agents › Tier 5</a></p>
   <h1>Can a local AI agent write real code, and what does it cost? The foxhunt app test</h1>
+  <p class="whatis"><b>What a foxhunt is.</b> In ham radio, a foxhunt is hide and seek with a radio. Someone hides a small transmitter, called the fox, which sends a short signal every minute or so. The hunters spread out with directional antennas. Each one turns the antenna until the signal is strongest, which gives the direction to the fox from where they stand: a bearing. One bearing is only a line on the map, but bearings taken from several places cross near the fox. The app in this test collects the hunters' bearings on one shared page and shows on a map where they cross.</p>
   <p class="lead">We gave an AI model running on a home computer a set of written instructions and asked it to build a working app, to see how capable it is and what the work costs. That first run was a discovery phase: Claude and a person helped it along, to find the model's quirks and turn them into better instructions. Then two Claude models, Fable 5.2 and the cheaper Sonnet 5.5, each built the same app from the finished instructions on their own, so there is data to compare: the faults found, the time taken and the cost. The cost ran from 11¢ of electricity for the local model to $5.56 of tokens for Sonnet and $39.96 for Fable. The local model is now building the app again from the finished instructions, with no help.</p>
   <p class="models"><span class="c-local"><b>Local model, discovery phase:</b> Qwen4-35B-A3B Loom, run at home by the Qwen Code agent, with help</span><span class="c-claude"><b>Claude Fable:</b> Claude Fable 5.2 (claude-fable-5-2), run by Claude Code</span><span class="c-sonnet"><b>Claude Sonnet:</b> Claude Sonnet 5.5 (claude-sonnet-5-5), run by Claude Code; a quarter of Fable's price per token</span><span class="c-rerun"><b>Local model, re-run:</b> Qwen4-35B-A3B Loom again, from the finished instructions with no help. Running now</span></p>
-  <p class="sub">The app is a helper for ham radio foxhunts: hunters report the direction a hidden transmitter seems to be in, and it works out where the transmitter probably is. Figures as of 28 December 2026, evening.</p>
+  <p class="sub">Figures as of 28 December 2026, evening.</p>
 </header>
 
 <section>
