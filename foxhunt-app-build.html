@@ -40,18 +40,18 @@ a { color: var(--accent); } a:focus-visible, button:focus-visible { outline: 2px
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
 figure { margin: 0; } figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
-figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; }
+figcaption { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
 ul { margin: 0; padding-left: 1.15rem; } li { margin: .3rem 0; }
 .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; counter-reset: step; }
 .flow div { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; padding: .8rem .9rem; }
 .flow small { color: var(--muted); display: block; margin-bottom: .2rem; }
 .scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
-table { border-collapse: collapse; width: 100%; min-width: 58rem; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; min-width: 58rem; font-size: 1rem; }
 th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 600; color: var(--muted); font-size: .82rem; background: var(--card); position: sticky; top: 0; }
+th { font-weight: 600; color: var(--muted); font-size: .92rem; background: var(--card); position: sticky; top: 0; }
 tr:last-child td { border-bottom: 0; }
 td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pill { display: inline-block; padding: .05rem .5rem; border-radius: 99px; font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
+.pill { display: inline-block; padding: .05rem .5rem; border-radius: 99px; font-size: .88rem; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
 .done { color: var(--good); } .open { color: var(--muted); } .now { color: var(--warn); } .fault { color: var(--bad); }
 .bars { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 4.2rem; gap: .3rem .6rem; align-items: center; font-size: .88rem; }
 .bars .k { font-family: var(--mono); } .bars .v { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
@@ -62,7 +62,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 .barcell .v { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .track i.cloud { background: var(--bar-cloud); } .track i.sonnet { background: var(--bar-sonnet); } .track i.rerun { background: var(--bar-rerun); } .track i.haiku { background: var(--bar-haiku); }
 td.tbd { color: var(--muted); font-style: italic; white-space: nowrap; }
-.legend { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .95rem; margin: .6rem 0 0; }
 .legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -1px; margin-right: .35rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .75rem; }
 .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: .85rem 1rem; }
@@ -73,7 +73,7 @@ td.tbd { color: var(--muted); font-style: italic; white-space: nowrap; }
 .lanetrack.qlane { display: flex; align-items: center; justify-content: center; border: 1.5px dashed var(--bar-rerun); background: none; color: var(--muted); font-size: .85rem; }
 .pill.fixed { color: var(--good, #4caf7d); }
 .card.by-local { border-left: 4px solid var(--bar); } .card.by-claude { border-left: 4px solid var(--bar-cloud); } .card.by-sonnet { border-left: 4px solid var(--bar-sonnet); } .card.by-rerun { border-left: 4px solid var(--bar-rerun); } .card.by-haiku { border-left: 4px solid var(--bar-haiku); } .pill.openfault { color: var(--bad); }
-.card p { font-size: .93rem; } .card .pill { margin-bottom: .4rem; }
+.card p { font-size: 1rem; } .card .pill { margin-bottom: .4rem; }
 .q { border-left: 4px solid var(--warn); }
 .cmp { table-layout: fixed; } .cmp th:nth-child(1) { width: 11%; } .cmp th:nth-child(2), .cmp th:nth-child(3) { width: 15%; } .cmp th:nth-child(4) { width: 14%; } .cmp th:nth-child(5) { width: 17%; } .cmp th:nth-child(6) { width: 15%; } .cmp th:nth-child(7) { width: 13%; }
 .cmp td:nth-child(1) { font-weight: 600; } .cmp td:nth-child(7) { color: var(--muted); } .cmp th, .cmp td { padding-top: .45rem; padding-bottom: .45rem; line-height: 1.35; }
@@ -107,21 +107,21 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem; margin-top: 1.2rem; }
 .flowfig { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; }
 .flowfig svg { display: block; width: 100%; height: auto; margin: .4rem 0 .6rem; }
-.flowfig figcaption { color: var(--muted); font-size: .88rem; }
+.flowfig figcaption { color: var(--muted); font-size: .95rem; }
 .c-local { color: var(--bar); } .c-claude { color: var(--bar-cloud); } .c-sonnet { color: var(--bar-sonnet); }
 .models { display: flex; flex-wrap: wrap; gap: .4rem 2rem; font-size: .95rem; margin: .2rem 0 .6rem; }
 .race { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; }
 .racebar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .9rem; }
 .racebar button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); color: inherit; cursor: pointer; min-height: 44px; }
 #raceclock { color: var(--muted); font-variant-numeric: tabular-nums; }
-.lane { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .8rem; align-items: center; margin: .35rem 0; }
-.lanename { font-weight: 600; font-size: .92rem; line-height: 1.2; } .lanename small { display: block; font-weight: 400; color: var(--muted); }
+.lane { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: .8rem; align-items: center; margin: .7rem 0; }
+.lanename { font-weight: 600; font-size: 1rem; line-height: 1.2; } .lanename small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
 .lanetrack { position: relative; height: 2.6rem; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
 .seg { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-right: 1.5px solid var(--card); background: var(--bar); color: #10181a; font: 600 .72rem/2.6rem var(--mono); text-align: center; overflow: hidden; white-space: nowrap; }
 .seg.waste { background: var(--bar-waste); } .seg.cloud { background: var(--bar-cloud); } .seg.sonnet { background: var(--bar-sonnet); } .seg.rerun { background: var(--bar-rerun); } .seg.haiku { background: var(--bar-haiku); }
 .cover { position: absolute; top: 0; bottom: 0; right: 0; background: var(--accent-soft); }
-.flag { position: absolute; top: 0; bottom: 0; padding-left: .5rem; font-size: .85rem; line-height: 2.6rem; white-space: nowrap; font-weight: 600; }
-.laneaxis { position: relative; height: 1.4rem; font-size: .78rem; color: var(--muted); }
+.flag { position: absolute; top: 0; bottom: 0; padding-left: .5rem; font-size: .95rem; line-height: 2.6rem; white-space: nowrap; font-weight: 600; }
+.laneaxis { position: relative; height: 1.4rem; font-size: .9rem; color: var(--muted); }
 .laneaxis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; } .laneaxis span:last-child { transform: translateX(-100%); } .laneaxis span:last-child::before { left: 100%; } .laneaxis span::before { content: ""; position: absolute; left: 50%; top: -.45rem; height: .35rem; border-left: 1px solid var(--muted); }
 .laneaxis span:first-child { transform: none; } .laneaxis span:first-child::before { left: 0; }
 @media (max-width: 34rem) { .lane { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
@@ -131,12 +131,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .viewpick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .viewpick b { margin-left: .4rem; }
 .gap, .gapkey { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--muted) 45%, transparent) 5px 6px); }
-.gap { position: absolute; top: 0; bottom: 0; color: var(--muted); font-size: .75rem; line-height: 2.6rem; text-align: center; overflow: hidden; white-space: nowrap; }
+.gap { position: absolute; top: 0; bottom: 0; color: var(--muted); font-size: .88rem; line-height: 2.6rem; text-align: center; overflow: hidden; white-space: nowrap; }
 .seg.lost { background: var(--muted); } .seg.thin { border-right: 0; }
-.tokviz { min-width: 940px; width: 100%; height: auto; display: block; } .tokviz text { fill: var(--ink); font-family: var(--body); font-size: 12px; } .tokviz .dim { fill: var(--muted); } .tokviz .num { font-family: var(--mono); } .tokviz .head { font-weight: 700; font-size: 13px; }
-.costplot { min-width: 680px; width: 100%; height: auto; display: block; } .costplot text { fill: var(--ink); font-family: var(--body); font-size: 12px; } .costplot .dim { fill: var(--muted); } .costplot .num { font-family: var(--mono); } .costplot .halo { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; } .costplot .grid { stroke: var(--rule); stroke-width: 1; } .costplot .iso { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; } .costplot .move { stroke-width: 2; fill: none; opacity: .75; } .costplot .ring { stroke: var(--card); stroke-width: 2; }
+.tokviz { min-width: 940px; width: 100%; height: auto; display: block; } .tokviz text { fill: var(--ink); font-family: var(--body); font-size: 14px; } .tokviz .dim { fill: var(--muted); } .tokviz .num { font-family: var(--mono); } .tokviz .head { font-weight: 700; font-size: 13px; }
+.costplot { min-width: 680px; width: 100%; height: auto; display: block; } .costplot text { fill: var(--ink); font-family: var(--body); font-size: 14px; } .costplot .dim { fill: var(--muted); } .costplot .num { font-family: var(--mono); } .costplot .halo { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; } .costplot .grid { stroke: var(--rule); stroke-width: 1; } .costplot .iso { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; } .costplot .move { stroke-width: 2; fill: none; opacity: .75; } .costplot .ring { stroke: var(--card); stroke-width: 2; }
+.bigline { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: .7rem 0 .9rem; } .bigline div { line-height: 1.15; } .bigline b { display: block; font-size: 1.7rem; font-family: var(--mono); font-weight: 700; } .bigline span { font-size: 1rem; font-weight: 600; } .bigline small { display: block; color: var(--muted); font-size: .92rem; }
 .tokviz .band { opacity: .22; } .tokviz g.kind:hover .band { opacity: .45; } .tokviz .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
-.tok th.n { white-space: normal; font-family: var(--body); } .tok td:first-child { min-width: 13rem; } .tok td small { display: block; color: var(--muted); font-size: .85rem; } .tok td, .tok th { padding-left: .5rem; padding-right: .5rem; }
+.tok th.n { white-space: normal; font-family: var(--body); } .tok { font-size: .95rem; } .tok td:first-child { min-width: 9.5rem; } .tok td small { display: block; color: var(--muted); font-size: .92rem; } .tok td, .tok th { padding-left: .4rem; padding-right: .4rem; }
 .cover { z-index: 1; } .flag.inside { background: var(--card); border-radius: 4px; top: .35rem; bottom: .35rem; line-height: 1.9rem; }
   .whatis { max-width: 78ch; margin: .2rem 0 .9rem; padding: .7rem .9rem; border-left: 4px solid var(--bar); background: color-mix(in srgb, var(--bar) 9%, transparent); border-radius: 0 8px 8px 0 }
   h1 .h1q, h1 .h1sub { display: block } h1 .h1q { text-wrap: balance } h1 .h1sub { font-size: .62em; font-weight: 500; opacity: .8; margin-top: .15em }
@@ -179,6 +180,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 <section>
   <h2>The runs as a race</h2>
   <p>The discovery phase, the three Claude runs and the local model's re-run on one clock, starting together. Each block is one task. Choose what the clock counts, then press the button to watch it run.</p>
+  <div class="bigline"><div><span class="c-sonnet">Claude Sonnet 5.5</span><b>42 m</b><small>$5.56</small></div><div><span class="c-haiku">Claude Haiku 5.5</span><b>1 h 18 m</b><small>$1.27</small></div><div><span class="c-claude">Claude Fable 5.2</span><b>1 h 33 m</b><small>$39.96</small></div><div><span class="c-local">Qwen, discovery phase</span><b>8 h 37 m</b><small>11¢, working time only</small></div><div><span class="c-rerun">Qwen, re-run alone</span><b>10 h 49 m</b><small>12¢</small></div></div>
   <div class="viewpick" id="raceview" role="group" aria-label="What the clock counts"><button type="button" data-view="work" aria-pressed="true">Working time only</button><button type="button" data-view="real" aria-pressed="false">Real time, waits included</button><b id="racewhat"></b></div>
   <div class="race" id="race">
     <div class="racebar"><button type="button" id="racego">Run the race</button><span id="raceclock" aria-live="off">Finished: all runs shown in full.</span></div>
@@ -241,11 +243,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
     <tr class="total"><td>Total</td><td class="n">21.54 M</td><td class="n"></td><td class="n">$39.96</td><td class="n">13.66 M</td><td class="n"></td><td class="n">$5.56</td><td class="n">34.28 M</td><td class="n"></td><td class="n">$1.27</td></tr>
   </tbody></table></div>
   <h4 style="margin:1.1rem 0 .3rem">Tokens in, dollars out</h4>
-  <p class="sub" style="margin-top:0">For each model the left bar is the tokens it used, read against the token scale at the left edge, and the right bar is what they cost, read against the dollar scale at the right edge. A tall left bar means many tokens, not a large bill: the local model used the most tokens and cost the least. All four are drawn to the same two scales, so the bars can be compared across the gap. Each band joins one kind of token to its cost and carries its price. Read a band's slope: one that widens to the right is an expensive kind of token, one that narrows is a cheap kind. The local model's bars are its re-run, the build it did on its own, so all four builds shown here worked alone under the same rules. It has no price per token: its 12¢ is the electricity for the whole re-run, so it has one band, not three. The discovery phase is not drawn: at 71.4 million tokens and 11¢ its bars would be almost the same. Claude Haiku has two prices for each kind of token, so the price on each of its bands is the average it paid. Its cost bar is thin because all four share one dollar scale: $1.27 beside Fable's $39.96.</p>
+  <p class="sub" style="margin-top:0">For each model the left bar is the tokens it used, read against the token scale at the left edge, and the right bar is what they cost, read against the dollar scale at the right edge. A tall left bar means many tokens, not a large bill: the local model used the most tokens and cost the least. All four are drawn to the same two scales, so the bars can be compared across the gap. Each band joins one kind of token to its cost; the price of each kind is in the table above, and pointing at a band shows the sum. Read a band's slope: one that widens to the right is an expensive kind of token, one that narrows is a cheap kind. The local model's bars are its re-run, the build it did on its own, so all four builds shown here worked alone under the same rules. It has no price per token: its 12¢ is the electricity for the whole re-run, so it has one band, not three. The discovery phase is not drawn: at 71.4 million tokens and 11¢ its bars would be almost the same. The builds are drawn two to a row so the labels can be large. Claude Haiku's cost bar is thin because all four share one dollar scale: $1.27 beside Fable's $39.96.</p>
+  <div class="bigline"><div><span class="c-rerun">Qwen, re-run alone</span><b>12¢</b><small>75.4 M tokens</small></div><div><span class="c-haiku">Claude Haiku 5.5</span><b>$1.27</b><small>34.3 M tokens</small></div><div><span class="c-sonnet">Claude Sonnet 5.5</span><b>$5.56</b><small>13.7 M tokens</small></div><div><span class="c-claude">Claude Fable 5.2</span><b>$39.96</b><small>21.5 M tokens</small></div></div>
   <div class="scroll"><svg class="tokviz" id="tokviz" viewBox="0 0 1086 330" role="img" aria-label="For Claude Fable, Claude Sonnet, Claude Haiku and the local model: a bar of tokens used by kind, joined by bands to a bar of dollars by kind. Re-read tokens are most of the tokens and a small part of the cost; written tokens are a sliver of the tokens and a large part of the cost. Claude Haiku used more tokens than either and its cost bar is a thin line. The local model's re-run used more than three times Fable's tokens and its cost bar is too small to see."></svg></div>
   <p class="legend"><span><i style="background:var(--tk-write)"></i>Written by the model</span><span><i style="background:var(--tk-save)"></i>Read once and saved</span><span><i style="background:var(--tk-read)"></i>Re-read from the cache</span><span><i style="background:var(--bar-rerun)"></i>Local model re-run: read, and its electricity</span></p>
   <h4 style="margin:1.1rem 0 .3rem">Price, tokens and cost on one plot</h4>
-  <p class="sub" style="margin-top:0">Each mark is one kind of token for one model: how many it used (across) and what each costs (up). Cost is the two multiplied, so every point on a dashed line costs the same; a mark further up and to the right costs more. Both scales are stepped by tens. Circles are Claude Fable, squares are Claude Sonnet and triangles are Claude Haiku. Each arrow runs from Fable to Sonnet for the same kind of token: it goes left because Sonnet used fewer tokens and down because each one is cheaper. The two large marks are each model's whole run at its average price. The diamond is the local model's whole discovery phase: it used the most tokens of all, and its price is 11¢ of electricity shared over every token, about a sixth of a cent per million, which puts it more than two steps of ten below Sonnet. The re-run's mark would sit almost on top of it: 75.3 million tokens at the same sixth of a cent per million. Claude Haiku's triangles sit below Sonnet's squares and to their right: more tokens of every kind, each at a much lower price. Haiku has two prices per kind, so each triangle is placed at the average price it paid.</p>
+  <p class="sub" style="margin-top:0">Each mark is one kind of token for one model: how many it used (across) and what each costs (up). Cost is the two multiplied, so every point on a dashed line costs the same; a mark further up and to the right costs more. Both scales are stepped by tens. Circles are Claude Fable, squares are Claude Sonnet and triangles are Claude Haiku. Each arrow runs from Fable to Sonnet for the same kind of token: it goes left because Sonnet used fewer tokens and down because each one is cheaper. Each label gives the kind of token and what it cost in all; point at a mark for the sum. The large marks are each model's whole run at its average price. The diamond is the local model's whole discovery phase: it used the most tokens of all, and its price is 11¢ of electricity shared over every token, about a sixth of a cent per million, which puts it more than two steps of ten below Sonnet. The re-run's mark would sit almost on top of it: 75.3 million tokens at the same sixth of a cent per million. Claude Haiku's triangles sit below Sonnet's squares and to their right: more tokens of every kind, each at a much lower price. Haiku has two prices per kind, so each triangle is placed at the average price it paid.</p>
+  <div class="bigline"><div><span class="c-local">Qwen, discovery phase</span><b>$0.0016</b><small>average per million tokens</small></div><div><span class="c-haiku">Claude Haiku 5.5</span><b>$0.037</b><small>average per million tokens</small></div><div><span class="c-sonnet">Claude Sonnet 5.5</span><b>$0.41</b><small>average per million tokens</small></div><div><span class="c-claude">Claude Fable 5.2</span><b>$1.86</b><small>average per million tokens</small></div></div>
   <div class="scroll"><svg class="costplot" id="costplot" viewBox="0 0 900 560" role="img" aria-label="Tokens used against price per million tokens, both on scales stepped by tens, with dashed lines of equal cost. Each of Claude Sonnet's marks sits to the left of and below Claude Fable's mark for the same kind of token. Each of Claude Haiku's marks sits to the right of and below Claude Sonnet's."></svg></div>
   <p class="legend"><span><i style="background:var(--tk-write)"></i>Written by the model</span><span><i style="background:var(--tk-save)"></i>Read once and saved</span><span><i style="background:var(--tk-read)"></i>Re-read from the cache</span><span><i style="background:var(--ink)"></i>Whole run, at its average price</span><span>● Claude Fable</span><span>■ Claude Sonnet</span><span>▲ Claude Haiku</span><span style="color:var(--bar)">◆ Qwen4-35B Loom (local)</span></p>
   <p>Splitting the gap: had Sonnet used exactly as many tokens as Fable, its lower prices alone would have brought $39.96 down to $10.95, a factor of 3.6. Using fewer tokens brought that down to $5.56, a further factor of 2.0. Sonnet wrote 45% as much as Fable and re-read 65% as much. The written tokens are few in number but they are where the money goes: they are 2% of Fable's tokens and 44% of its cost. Fresh, uncached input was about a thousand tokens for each model and is left out.</p>
@@ -549,14 +553,14 @@ for (const [k, what, st, min, tok, note, waste] of T) {
   // kind, colour, then for each model: million tokens, dollars per million
   const KINDS = [["Re-read from the cache", "var(--tk-read)"], ["Read once and saved", "var(--tk-save)"], ["Written by the model", "var(--tk-write)"]];
   const MODELS = [["Claude Fable 5.2", "var(--bar-cloud)", [[19.24, 0.20], [1.859, 10], [0.438, 40]]], ["Claude Sonnet 5.5", "var(--bar-sonnet)", [[12.5289, 0.10], [0.9371, 2.5], [0.1966, 10]]], ["Claude Haiku 5.5", "var(--bar-haiku)", [[31.8509, 0.01765], [1.8271, 0.15297], [0.6002, 0.71843]], "avg"]];  // Haiku: average price paid, over its two price levels
-  const QWEN = { read: 73.8, written: 1.55, usd: 0.666 * 0.1864 }  /* the re-run, on its own: 0.666 kWh */, H = 236, BW = 40, PW = 362, maxTok = Math.max(QWEN.read + QWEN.written, ...MODELS.map(m => m[2].reduce((x, k) => x + k[0], 0))), maxUsd = Math.max(...MODELS.map(m => m[2].reduce((x, k) => x + k[0] * k[1], 0)));
+  const QWEN = { read: 73.8, written: 1.55, usd: 0.666 * 0.1864 }  /* the re-run, on its own: 0.666 kWh */, H = 236, BW = 40, PW = 410, ROWH = 58 + 236 + 46, maxTok = Math.max(QWEN.read + QWEN.written, ...MODELS.map(m => m[2].reduce((x, k) => x + k[0], 0))), maxUsd = Math.max(...MODELS.map(m => m[2].reduce((x, k) => x + k[0] * k[1], 0)));
   const spread = (ys, gap, lo, hi) => { const o = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y); for (let i = 1; i < o.length; i++) if (o[i].y - o[i - 1].y < gap) o[i].y = o[i - 1].y + gap;
     const over = o[o.length - 1].y - hi; if (over > 0) for (const e of o) e.y -= over; for (let i = o.length - 2; i >= 0; i--) if (o[i + 1].y - o[i].y < gap) o[i].y = o[i + 1].y - gap; const r = []; for (const e of o) r[e.i] = Math.max(lo, e.y); return r; };
   const pr = v => "$" + (v < 0.095 ? v.toFixed(3) : v.toFixed(2));
   MODELS.forEach(([name, colour, rows, avg], mi) => {
-    const X = PW * (mi + 1), TOP = 58, xt = X + 146, xu = X + 246, tok = rows.reduce((x, k) => x + k[0], 0), usd = rows.reduce((x, k) => x + k[0] * k[1], 0);
-    svg.append(mk("text", { x: X + 10, y: TOP - 38, class: "head", style: "fill:" + colour }, name));
-    svg.append(mk("text", { x: xt + BW / 2, y: TOP - 14, "text-anchor": "middle", class: "dim" }, "Tokens, millions"), mk("text", { x: xu + BW / 2, y: TOP - 14, "text-anchor": "middle", class: "dim" }, "Cost, dollars"));
+    const slot = mi + 1, X = PW * (slot % 2), TOP = 58, grp = mk("g", { transform: "translate(0 " + ROWH * Math.floor(slot / 2) + ")" }); svg.append(grp); const xt = X + 146, xu = X + 246, tok = rows.reduce((x, k) => x + k[0], 0), usd = rows.reduce((x, k) => x + k[0] * k[1], 0);
+    grp.append(mk("text", { x: X + 10, y: TOP - 38, class: "head", style: "fill:" + colour }, name));
+    grp.append(mk("text", { x: xt + BW / 2, y: TOP - 14, "text-anchor": "middle", class: "dim" }, "Tokens, millions"), mk("text", { x: xu + BW / 2, y: TOP - 14, "text-anchor": "middle", class: "dim" }, "Cost, dollars"));
     let yt = TOP + H, yu = TOP + H; const mids = [], geo = [];
     rows.forEach(([m, price], i) => { const ht = Math.max(H * m / maxTok, 1.5), hu = Math.max(H * m * price / maxUsd, 1.5); yt -= ht; yu -= hu; geo.push({ yt, ht, yu, hu, m, price, i }); });
     const ly = spread(geo.map(g => g.yt + g.ht / 2), 34, TOP + 8, TOP + H - 4), ry = spread(geo.map(g => g.yu + g.hu / 2), 20, TOP + 6, TOP + H - 2);
@@ -565,10 +569,10 @@ for (const [k, what, st, min, tok, note, waste] of T) {
       G.append(mk("path", { class: "band", fill: c, d: "M" + (xt + BW) + " " + g.yt + " C" + (xt + BW + 30) + " " + g.yt + " " + (xu - 30) + " " + g.yu + " " + xu + " " + g.yu + " L" + xu + " " + (g.yu + g.hu) + " C" + (xu - 30) + " " + (g.yu + g.hu) + " " + (xt + BW + 30) + " " + (g.yt + g.ht) + " " + (xt + BW) + " " + (g.yt + g.ht) + " Z" }));
       G.append(mk("rect", { x: xt, y: g.yt + (g.ht > 4 ? 1 : 0), width: BW, height: Math.max(g.ht - (g.ht > 4 ? 2 : 0), 1.5), rx: 2, fill: c }), mk("rect", { x: xu, y: g.yu + (g.hu > 4 ? 1 : 0), width: BW, height: Math.max(g.hu - (g.hu > 4 ? 2 : 0), 1.5), rx: 2, fill: c }));
       G.append(mk("path", { class: "lead", d: "M" + (xt - 4) + " " + (g.yt + g.ht / 2) + " L" + (xt - 14) + " " + ly[n] }), mk("path", { class: "lead", d: "M" + (xu + BW + 4) + " " + (g.yu + g.hu / 2) + " L" + (xu + BW + 14) + " " + ry[n] }));
-      G.append(mk("text", { x: xt - 18, y: ly[n] - 3, "text-anchor": "end" }, kind.replace(" from the cache", "").replace(" by the model", "").replace(" and saved", ", saved")), mk("text", { x: xt - 18, y: ly[n] + 11, "text-anchor": "end", class: "num dim" }, g.m.toFixed(2) + " M × " + pr(g.price) + (avg ? " avg" : "")));
+      G.append(mk("text", { x: xt - 18, y: ly[n] - 3, "text-anchor": "end" }, kind.replace(" from the cache", "").replace(" by the model", "").replace(" and saved", ", saved")), mk("text", { x: xt - 18, y: ly[n] + 11, "text-anchor": "end", class: "num dim" }, g.m.toFixed(2) + " M"));
       G.append(mk("text", { x: xu + BW + 18, y: ry[n] + 4, class: "num" }, "$" + (g.m * g.price).toFixed(2)));
-      svg.append(G); });
-    svg.append(mk("text", { x: xt + BW / 2, y: TOP + H + 18, "text-anchor": "middle", class: "num" }, tok.toFixed(2) + " M"), mk("text", { x: xu + BW / 2, y: TOP + H + 18, "text-anchor": "middle", class: "num" }, "$" + usd.toFixed(2)));
+      grp.append(G); });
+    grp.append(mk("text", { x: xt + BW / 2, y: TOP + H + 18, "text-anchor": "middle", class: "num" }, tok.toFixed(2) + " M"), mk("text", { x: xu + BW / 2, y: TOP + H + 18, "text-anchor": "middle", class: "num" }, "$" + usd.toFixed(2)));
   });
   { // The local model: the two kinds of token it reports, one cost (electricity), on the same two scales.
     const X = 0, T0 = 58, xt = X + 146, xu = X + 246, tok = QWEN.read + QWEN.written, full = H * tok / maxTok, hw = Math.max(H * QWEN.written / maxTok, 1.5), hu = Math.max(H * QWEN.usd / maxUsd, 1.5), base = T0 + full, c = "var(--bar-rerun)";
@@ -582,12 +586,13 @@ for (const [k, what, st, min, tok, note, waste] of T) {
     G.append(mk("path", { class: "lead", d: "M" + (xu + BW + 4) + " " + (base - hu / 2) + " L" + (xu + BW + 14) + " " + (base - 8) }), mk("text", { x: xu + BW + 18, y: base - 10, class: "num" }, "$" + QWEN.usd.toFixed(2)), mk("text", { x: xu + BW + 18, y: base + 4, class: "dim" }, "electricity"), mk("text", { x: xu + BW + 18, y: base - 26, class: "dim" }, "lowest cost"));
     svg.append(G, mk("text", { x: xt + BW / 2, y: base + 18, "text-anchor": "middle", class: "num" }, tok.toFixed(2) + " M"), mk("text", { x: xu + BW / 2, y: base + 18, "text-anchor": "middle", class: "num" }, "$" + QWEN.usd.toFixed(2)));
     // Two scales, so two axes: tokens on the left edge, dollars on the right edge. A tall token bar is not a tall bill.
-    const AXL = -10, AXR = (MODELS.length + 1) * PW + 10, yT = v => base - H * v / maxTok, yU = v => base - H * v / maxUsd;
+    const AXL = -10, AXR = 2 * PW + 10, yT = v => base - H * v / maxTok, yU = v => base - H * v / maxUsd, NROW = Math.ceil((MODELS.length + 1) / 2);
+    for (let r = 0; r < NROW; r++) { const svg = mk("g", { transform: "translate(0 " + ROWH * r + ")" }); document.getElementById("tokviz").append(svg);
     svg.append(mk("path", { class: "lead", d: "M" + AXL + " " + T0 + " L" + AXL + " " + base }), mk("path", { class: "lead", d: "M" + AXR + " " + T0 + " L" + AXR + " " + base }));
     for (const v of [0, 20, 40, 60]) svg.append(mk("path", { class: "lead", d: "M" + (AXL - 5) + " " + yT(v) + " L" + AXL + " " + yT(v) }), mk("text", { x: AXL - 8, y: yT(v) + 4, "text-anchor": "end", class: "num dim" }, v + " M"));
     for (const v of [0, 10, 20, 30, 40]) svg.append(mk("path", { class: "lead", d: "M" + AXR + " " + yU(v) + " L" + (AXR + 5) + " " + yU(v) }), mk("text", { x: AXR + 8, y: yU(v) + 4, class: "num dim" }, "$" + v));
-    svg.append(mk("text", { x: AXL - 8, y: T0 - 14, "text-anchor": "end", class: "dim" }, "Tokens"), mk("text", { x: AXR + 8, y: T0 - 14, class: "dim" }, "Cost"));
-    svg.setAttribute("viewBox", "-62 0 " + ((MODELS.length + 1) * PW + 118) + " " + Math.ceil(base + 34));
+    svg.append(mk("text", { x: AXL - 8, y: T0 - 14, "text-anchor": "end", class: "dim" }, "Tokens"), mk("text", { x: AXR + 8, y: T0 - 14, class: "dim" }, "Cost")); }
+    svg.setAttribute("viewBox", "-70 0 " + (2 * PW + 134) + " " + (ROWH * NROW - 8));
   }
 })();
 
@@ -622,11 +627,11 @@ for (const [k, what, st, min, tok, note, waste] of T) {
   { // The local model: one mark for its whole run. Its price is electricity shared over every token; it has no price per kind.
     const q = [71.4, 0.1137 / 71.4], cx = x(q[0]), cy = y(q[1]), g = mk("g", {}); g.append(mk("title", {}, "Qwen4-35B Loom, whole discovery phase: 71.4 million tokens for 11 cents of electricity, which works out at $0.0016 per million"));
     g.append(mk("path", { class: "ring", fill: "var(--bar)", d: "M" + cx + " " + (cy - 11) + " L" + (cx + 11) + " " + cy + " L" + cx + " " + (cy + 11) + " L" + (cx - 11) + " " + cy + " Z" }));
-    g.append(mk("text", { x: cx - 16, y: cy - 4, "text-anchor": "end", class: "halo" }, "Qwen (local): whole run"), mk("text", { x: cx - 16, y: cy + 10, "text-anchor": "end", class: "num dim halo" }, "71.40 M × $0.0016 = $0.11")); svg.append(g); }
+    g.append(mk("text", { x: cx - 16, y: cy - 4, "text-anchor": "end", class: "halo" }, "Qwen (local): whole run"), mk("text", { x: cx - 16, y: cy + 10, "text-anchor": "end", class: "num dim halo" }, "$0.11")); svg.append(g); }
   const money = v => "$" + (v < 0.095 ? v.toFixed(3) : v.toFixed(2));
   for (const [m, name, sq, side] of [[F, "Claude Fable", false, [1, -10]], [S, "Claude Sonnet", true, [1, 20]], [K, "Claude Haiku", "tri", [1, 20]]]) {
-    for (const k in KIND) { const [n, p] = m[k]; mark(m[k], KIND[k][1], sq, false, name + ", " + KIND[k][0].toLowerCase() + ": " + n.toFixed(2) + " million tokens at " + money(p) + " per million = " + money(n * p), [name.split(" ")[1] + ": " + KIND[k][0].toLowerCase(), n.toFixed(2) + " M × " + money(p) + " = " + money(n * p)], sq === "tri" ? (k === "write" ? [-1, 24] : k === "read" ? [-1, 4] : side) : k === "read" && !sq ? [1, 2] : side); }
-    const t = tot(m); mark(t, "var(--ink)", sq, true, name + ", whole run: " + t[0].toFixed(2) + " million tokens at an average of " + money(t[1]) + " per million = " + money(t[0] * t[1]), [name.split(" ")[1] + ": whole run", t[0].toFixed(2) + " M × " + money(t[1]) + " = " + money(t[0] * t[1])], sq === "tri" ? [1, 8] : sq ? [-1, -4] : side); }
+    for (const k in KIND) { const [n, p] = m[k]; mark(m[k], KIND[k][1], sq, false, name + ", " + KIND[k][0].toLowerCase() + ": " + n.toFixed(2) + " million tokens at " + money(p) + " per million = " + money(n * p), [name.split(" ")[1] + ": " + KIND[k][0].toLowerCase(), money(n * p)], sq === "tri" ? (k === "write" ? [-1, 24] : k === "read" ? [-1, 4] : side) : k === "read" && !sq ? [1, 2] : side); }
+    const t = tot(m); mark(t, "var(--ink)", sq, true, name + ", whole run: " + t[0].toFixed(2) + " million tokens at an average of " + money(t[1]) + " per million = " + money(t[0] * t[1]), [name.split(" ")[1] + ": whole run", money(t[0] * t[1])], sq === "tri" ? [1, 8] : sq ? [-1, -4] : side); }
 })();
 </script>
 <!-- visit counter -->
