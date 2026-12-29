@@ -25,7 +25,8 @@
   color-scheme: dark; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--body); }
+html.big { font-size: 125%; }
 main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: flex; flex-direction: column; gap: 2.25rem; }
 h1 { font: 600 2.1rem/1.1 var(--display); margin: 0; text-wrap: balance; }
 h2 { font: 600 1.45rem/1.2 var(--display); margin: 0 0 .6rem; text-wrap: balance; }
@@ -58,7 +59,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 .track { height: .9rem; background: var(--accent-soft); border-radius: 3px; overflow: hidden; }
 .track i { display: block; height: 100%; background: var(--bar); border-radius: 3px; }
 .track i.waste { background: var(--bar-waste); }
-.barcell { display: grid; grid-template-columns: 3rem 2.9rem; gap: .35rem; align-items: center; }
+.barcell { display: grid; grid-template-columns: var(--barw, 3rem) 2.9rem; gap: .35rem; align-items: center; }
 .barcell .v { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .track i.cloud { background: var(--bar-cloud); } .track i.sonnet { background: var(--bar-sonnet); } .track i.rerun { background: var(--bar-rerun); } .track i.haiku { background: var(--bar-haiku); }
 td.tbd { color: var(--muted); font-style: italic; white-space: nowrap; }
@@ -101,7 +102,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .run dt { color: var(--muted); white-space: nowrap; }
 .run dd { margin: 0; font: 500 1.1rem/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 @media (max-width: 26rem) { .run dt, .run dd { white-space: normal; } }
-#tasks { min-width: 96rem; } #tasks th:nth-child(2) { width: 14%; } #tasks th:nth-child(14) { width: 20%; } #tasks td, #tasks th { padding-left: .45rem; padding-right: .45rem; } tr.total td { font-weight: 700; border-top: 2px solid var(--rule); } #tasks tr.extra td { color: var(--muted); }
+#tasks { min-width: 96rem; } #tasks td:nth-child(2) { min-width: 11rem; } #tasks th:nth-child(2) { width: 14%; } #tasks th:nth-child(14) { width: 20%; } #tasks td, #tasks th { padding-left: .45rem; padding-right: .45rem; } tr.total td { font-weight: 700; border-top: 2px solid var(--rule); } #tasks tr.extra td { color: var(--muted); }
 .meter { display: block; font-variant-numeric: tabular-nums; font-weight: 700; margin-top: .15rem; }
 .roles .r-local { border-left-color: var(--bar); } .roles .r-claude { border-left-color: var(--bar-cloud); } .roles .r-person { border-left-color: var(--warn); }
 .flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem; margin-top: 1.2rem; }
@@ -130,6 +131,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .viewpick button { font: inherit; padding: .4rem .9rem; min-height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: inherit; cursor: pointer; }
 .viewpick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .viewpick b { margin-left: .4rem; }
+.buildpick button { font-weight: 600; } .buildpick button[aria-pressed="false"] { opacity: .6; font-weight: 400; } .textpick { margin: .6rem 0 0; }
 .gap, .gapkey { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--muted) 45%, transparent) 5px 6px); }
 .gap { position: absolute; top: 0; bottom: 0; color: var(--muted); font-size: .88rem; line-height: 2.6rem; text-align: center; overflow: hidden; white-space: nowrap; }
 .seg.lost { background: var(--muted); } .seg.thin { border-right: 0; }
@@ -152,6 +154,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <p class="lead">We gave an AI model running on a home computer a set of written instructions and asked it to build a working app, to see how capable it is and what the work costs. That first run was a discovery phase: Claude and a person helped it along, to find the model's quirks and turn them into better instructions. Then two Claude models, Fable 5.2 and the cheaper Sonnet 5.5, each built the same app from the finished instructions on their own, so there is data to compare: the faults found, the time taken and the cost. The cost ran from 11¢ of electricity for the local model to $5.56 of tokens for Sonnet and $39.96 for Fable. The local model then built the app again from the finished instructions, overnight and with nobody at the keyboard, for 12¢. It finished all 26 tasks; the checks found five faults, and its one round of fixes cleared three of them. Last, Claude Haiku 5.5, the cheapest Claude model, built it on its own in 75 minutes for $1.27 of tokens; the checks found one fault, and its one fix cleared it.</p>
   <p class="models"><span class="c-local"><b>Local model, discovery phase:</b> Qwen4-35B-A3B Loom, run at home by the Qwen Code agent, with help</span><span class="c-claude"><b>Claude Fable:</b> Claude Fable 5.2 (claude-fable-5-2), run by Claude Code</span><span class="c-sonnet"><b>Claude Sonnet:</b> Claude Sonnet 5.5 (claude-sonnet-5-5), run by Claude Code; a quarter of Fable's price per token</span><span class="c-rerun"><b>Local model, re-run:</b> Qwen4-35B-A3B Loom again, from the finished instructions with no help. Finished 29 December</span><span class="c-haiku"><b>Claude Haiku:</b> Claude Haiku 5.5 (claude-haiku-5-5), run by Claude Code; a twentieth of Sonnet's price per token on prompts up to 100,000 tokens</span></p>
   <p class="sub">Figures as of 29 December 2026.</p>
+  <div class="viewpick textpick"><button type="button" id="bigtext" aria-pressed="false">Larger text</button></div>
 </header>
 
 <section>
@@ -221,6 +224,8 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 <section>
   <h2>The full comparison</h2>
   <p>Five builds are finished. For each of three Claude models, and for the local model's re-run, a fresh agent per task built the same app from the same rules and task list, in its own folder, without seeing the other builders' code. Every version then faced the same check scripts and the same real-browser checks against the North Carolina map. The measures were fixed on 28 December, before Claude's build started, so they could not be chosen to suit the result.</p>
+  <p class="sub">The table opens on two builds so the text can be large: the local model's re-run and Claude Haiku, the cheapest of each kind. Press a name to add or remove a build; the same choice applies to the task table further down.</p>
+  <div class="viewpick buildpick" role="group" aria-label="Builds shown in the table"><b style="margin:0 .3rem 0 0">Show:</b><button type="button" data-build="local" class="c-local">Qwen, discovery</button><button type="button" data-build="rerun" class="c-rerun">Qwen, re-run</button><button type="button" data-build="cloud" class="c-claude">Claude Fable</button><button type="button" data-build="sonnet" class="c-sonnet">Claude Sonnet</button><button type="button" data-build="haiku" class="c-haiku">Claude Haiku</button><button type="button" data-build="all">All five</button></div>
   <div class="scroll"><table class="cmp"><thead><tr><th>Measure</th><th>Discovery phase: local model (Qwen4-35B Loom), with help</th><th>Claude Fable 5.2, on its own</th><th>Claude Sonnet 5.5, on its own</th><th>Re-run: local model (Qwen4-35B Loom), on its own</th><th>Claude Haiku 5.5, on its own</th><th>Why it matters</th></tr></thead><tbody>
     <tr><td>Tasks finished and passing their checks</td><td>26 of 26; 318 tests pass on both computers</td><td>26 of 26, then 4 fix tasks; 515 tests pass on both computers</td><td>26 of 26, then 2 fix tasks; 150 tests pass on both computers</td><td>26 of 26, then 3 of 4 fix tasks; 284 tests pass on both computers</td><td>26 of 26, then 1 fix task; 238 tests pass on both computers</td><td>Did it get the whole job done?</td></tr>
     <tr><td>Faults the independent checks found</td><td>12, found task by task and all fixed in 12 tasks</td><td>4, found in one round at the end and all fixed in one round of 4 tasks; its own agent found a fifth while fixing</td><td>2, found in one round at the end and both fixed in one round of 2 tasks</td><td>5. Four were found in one round at the end; the one round of fixes cleared 3, and the fourth fix failed on all three tries. A fifth was found while re-checking and is open</td><td>1, found in the one round at the end and fixed in one task. The fewest of any build</td><td>How much did it get wrong without knowing?</td></tr>
@@ -292,7 +297,8 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 
 <section>
   <h2>Tasks, and where the time went</h2>
-  <p>Each task with the minutes the model spent answering, failed tries included. Most tasks take 4 to 20 minutes. Orange bars are tasks where a long conversation made the local model stall or crash. Claude's columns show their own builds of the same task, and the re-run column shows the local model's second build, working alone. Claude Haiku's columns are last.</p>
+  <p>Each task with the minutes the model spent answering, failed tries included. Most tasks take 4 to 20 minutes. Orange bars are tasks where a long conversation made the local model stall or crash. Claude's columns show their own builds of the same task, and the re-run column shows the local model's second build, working alone. Press a name above the table to add or remove a build's minutes and cost.</p>
+  <div class="viewpick buildpick" role="group" aria-label="Builds shown in the table"><b style="margin:0 .3rem 0 0">Show:</b><button type="button" data-build="local" class="c-local">Qwen, discovery</button><button type="button" data-build="rerun" class="c-rerun">Qwen, re-run</button><button type="button" data-build="cloud" class="c-claude">Claude Fable</button><button type="button" data-build="sonnet" class="c-sonnet">Claude Sonnet</button><button type="button" data-build="haiku" class="c-haiku">Claude Haiku</button><button type="button" data-build="all">All five</button></div>
   <div class="scroll"><table id="tasks"><thead><tr><th>Task</th><th>What it added</th><th>Status</th><th>Local, min</th><th>Re-run, min</th><th>Fable, min</th><th>Sonnet, min</th><th>Haiku, min</th><th class="n">Local, cost</th><th class="n">Re-run, cost</th><th class="n">Fable, cost</th><th class="n">Sonnet, cost</th><th class="n">Haiku, cost</th><th>What the independent check found</th></tr></thead><tbody></tbody></table></div>
   <p class="legend"><span><i style="background:var(--bar)"></i>Local model, normal</span><span><i style="background:var(--bar-waste)"></i>Local model, with runaway replies or a crash, or a re-run task with a failed try</span><span><i style="background:var(--bar-rerun)"></i>Local model re-run</span><span><i style="background:var(--bar-cloud)"></i>Claude Fable</span><span><i style="background:var(--bar-sonnet)"></i>Claude Sonnet</span><span><i style="background:var(--bar-haiku)"></i>Claude Haiku</span></p>
   <p class="sub" id="cloudnote">Claude's build finished on 28 December: 26 of 26 tasks in 82 minutes, then four fix tasks (11b to 11e, not in this table) in 11 more. Claude's minutes are whole elapsed minutes for the task (model and tools together); local minutes are model time only, so Claude's figure is the stricter one. One try was cut off by a lost internet connection (10 minutes, mostly waiting) and is not in the bars.</p>
@@ -632,6 +638,27 @@ for (const [k, what, st, min, tok, note, waste] of T) {
   for (const [m, name, sq, side] of [[F, "Claude Fable", false, [1, -10]], [S, "Claude Sonnet", true, [1, 20]], [K, "Claude Haiku", "tri", [1, 20]]]) {
     for (const k in KIND) { const [n, p] = m[k]; mark(m[k], KIND[k][1], sq, false, name + ", " + KIND[k][0].toLowerCase() + ": " + n.toFixed(2) + " million tokens at " + money(p) + " per million = " + money(n * p), [name.split(" ")[1] + ": " + KIND[k][0].toLowerCase(), money(n * p)], sq === "tri" ? (k === "write" ? [-1, 24] : k === "read" ? [-1, 4] : side) : k === "read" && !sq ? [1, 2] : side); }
     const t = tot(m); mark(t, "var(--ink)", sq, true, name + ", whole run: " + t[0].toFixed(2) + " million tokens at an average of " + money(t[1]) + " per million = " + money(t[0] * t[1]), [name.split(" ")[1] + ": whole run", money(t[0] * t[1])], sq === "tri" ? [1, 8] : sq ? [-1, -4] : side); }
+})();
+
+// Which builds the two wide tables show, and the larger-text switch.
+(function () {
+  const B = { local: [2, [4, 9]], cloud: [3, [6, 11]], sonnet: [4, [7, 12]], rerun: [5, [5, 10]], haiku: [6, [8, 13]] };  // column in the comparison table, columns in the task table
+  const on = new Set(["rerun", "haiku"]), cmp = document.querySelector("table.cmp"), tasks = document.getElementById("tasks"), buttons = document.querySelectorAll(".buildpick button");
+  function apply() {
+    for (const [k, [c, t]] of Object.entries(B)) { const hide = !on.has(k);
+      cmp.querySelectorAll("tr > :nth-child(" + c + ")").forEach(e => { e.hidden = hide; });
+      for (const i of t) tasks.querySelectorAll("tr > :nth-child(" + i + ")").forEach(e => { e.hidden = hide; }); }
+    cmp.style.minWidth = (18 + 14 * on.size) + "rem"; tasks.style.minWidth = (34 + 12.5 * on.size) + "rem"; tasks.style.setProperty("--barw", on.size <= 2 ? "6rem" : on.size === 3 ? "4.5rem" : "3rem");
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.build === "all" ? on.size === 5 : on.has(b.dataset.build))));
+  }
+  buttons.forEach(b => b.addEventListener("click", () => { const k = b.dataset.build;
+    if (k === "all") { if (on.size === 5) { on.clear(); on.add("rerun"); on.add("haiku"); } else Object.keys(B).forEach(x => on.add(x)); }
+    else if (on.has(k)) { if (on.size > 1) on.delete(k); } else on.add(k);
+    apply(); }));
+  apply();
+  const big = document.getElementById("bigtext"), set = v => { document.documentElement.classList.toggle("big", v); big.setAttribute("aria-pressed", String(v)); big.textContent = v ? "Normal text" : "Larger text"; };
+  try { if (localStorage.getItem("foxhunt-big") === "1") set(true); } catch (e) {}
+  big.addEventListener("click", () => { const v = !document.documentElement.classList.contains("big"); set(v); try { localStorage.setItem("foxhunt-big", v ? "1" : "0"); } catch (e) {} });
 })();
 </script>
 <!-- visit counter -->
