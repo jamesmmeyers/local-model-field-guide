@@ -75,12 +75,12 @@ td.tbd { color: var(--muted); font-style: italic; white-space: nowrap; }
 .card.by-local { border-left: 4px solid var(--bar); } .card.by-claude { border-left: 4px solid var(--bar-cloud); } .card.by-sonnet { border-left: 4px solid var(--bar-sonnet); }
 .card p { font-size: .93rem; } .card .pill { margin-bottom: .4rem; }
 .q { border-left: 4px solid var(--warn); }
-.cmp { table-layout: fixed; } .cmp th:nth-child(1) { width: 22%; } .cmp th:nth-child(2), .cmp th:nth-child(3) { width: 27%; } .cmp th:nth-child(4) { width: 24%; }
-.cmp td:nth-child(1) { font-weight: 600; } .cmp td:nth-child(4) { color: var(--muted); }
+.cmp { table-layout: fixed; } .cmp th:nth-child(1) { width: 16%; } .cmp th:nth-child(2), .cmp th:nth-child(3) { width: 23%; } .cmp th:nth-child(4) { width: 20%; } .cmp th:nth-child(5) { width: 18%; }
+.cmp td:nth-child(1) { font-weight: 600; } .cmp td:nth-child(5) { color: var(--muted); } .cmp th, .cmp td { padding-top: .45rem; padding-bottom: .45rem; line-height: 1.35; }
 .cmp th:nth-child(2) { color: var(--bar); } .cmp th:nth-child(3) { color: var(--bar-cloud); } .cmp th:nth-child(4) { color: var(--bar-sonnet); }
 .cmp td:nth-child(2) { border-left: 3px solid var(--bar); } .cmp td:nth-child(3) { border-left: 3px solid var(--bar-cloud); } .cmp td:nth-child(4) { border-left: 3px solid var(--bar-sonnet); }
 .cmp td.tbd { color: var(--muted); font-family: var(--body); font-style: italic; }
-.cmp { min-width: 40rem; }
+.cmp { min-width: 56rem; }
 code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft); padding: .05rem .3rem; border-radius: 3px; }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
 
@@ -216,7 +216,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 
 <section>
   <h2>The full comparison</h2>
-  <p>Both builds are finished. A fresh Claude agent per task built the same app from the same rules and task list, in its own folder, without seeing the local model's code. Both versions then faced the same check scripts and the same real-browser checks against the North Carolina map. The measures were fixed on 28 December, before Claude's build started, so they could not be chosen to suit the result.</p>
+  <p>Three builds are finished. For each Claude model, a fresh agent per task built the same app from the same rules and task list, in its own folder, without seeing the other builders' code. Every version then faced the same check scripts and the same real-browser checks against the North Carolina map. The measures were fixed on 28 December, before Claude's build started, so they could not be chosen to suit the result.</p>
   <div class="scroll"><table class="cmp"><thead><tr><th>Measure</th><th>Discovery phase: local model (Qwen4-35B Loom), with help</th><th>Claude Fable 5.2, on its own</th><th>Claude Sonnet 5.5, on its own</th><th>Why it matters</th></tr></thead><tbody>
     <tr><td>Tasks finished and passing their checks</td><td>26 of 26; 318 tests pass on both computers</td><td>26 of 26, then 4 fix tasks; 515 tests pass on both computers</td><td>26 of 26, then 2 fix tasks; 150 tests pass on both computers</td><td>Did it get the whole job done?</td></tr>
     <tr><td>Faults the independent checks found</td><td>12, found task by task and all fixed in 12 tasks</td><td>4, found in one round at the end and all fixed in one round of 4 tasks; its own agent found a fifth while fixing</td><td>2, found in one round at the end and both fixed in one round of 2 tasks</td><td>How much did it get wrong without knowing?</td></tr>
