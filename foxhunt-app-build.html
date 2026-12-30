@@ -504,6 +504,19 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   <p class="prose">One model on one computer has built the foxhunt app five times. The question on this tab is whether several models working at the same time reach a finished and working app sooner, and whether giving each job to the model best fitted for it makes the app better. The work has two halves. A team of Claude Haiku 5.5 agents, a cloud model, goes first and sets the benchmark. The home computers are then measured against that mark, each job going to whichever model and computer shows it can do it.</p>
   <p class="prose">The tab runs in the order the work did: why we wanted to try it, how the approach was arrived at, why the trial tasks (probes) exist and what their results decide, then the results themselves: the probes first, then the first team build. Before all of that comes the plan the whole test now follows, in three stages. A second Haiku team build and a Sonnet team build follow, and the tab ends with what all of it says about planning an app in layers against "vibe coding", now that a vibe build has been run too.</p>
   <p class="statusline" id="teamstatus"><b>Where it stands, 29 December 2026.</b> The first team build is done. A team of Claude Haiku agents rebuilt the first app in 31 minutes, against 1 hour 20 minutes for one Haiku alone, at two and a half times the cost and with four faults at the first check against one. That settles one thing: working in parallel saves clock time. The saving comes from the task list, where six groups of tasks do not wait on each other, and not from where the models run, so it holds for home computers as much as for the cloud as long as each builder has a computer to itself. A second Haiku team build, a Sonnet team build and a build from one paragraph with no plan ("vibe coding") were run on 30 December and are reported at the end of this tab. The Sonnet team finished in 16 minutes against 46 for one Sonnet alone, at the same cost. Still open for the home team: how much is saved, what the joins cost in faults, and which model is fit for which job. The probes that answer the last question have been passed by Haiku; the round on the Halo is queued behind other tests and has not started.</p>
+  <h3 style="margin-top:1.1rem">Every build so far, at a glance</h3>
+  <div class="scroll"><table class="plain" style="min-width:44rem">
+    <thead><tr><th>Build</th><th>Model</th><th class="n">Clock time</th><th class="n">Cost to build</th><th class="n">Faults at the first check</th><th>Full account</th></tr></thead>
+    <tbody>
+      <tr><td>One agent, working through the task list</td><td>Claude Haiku 5.5</td><td class="n">1 h 20 min</td><td class="n">$1.25</td><td class="n">1</td><td>First tab</td></tr>
+      <tr><td>First team: one session per builder</td><td>Claude Haiku 5.5</td><td class="n">31 min</td><td class="n">$3.17</td><td class="n">4</td><td><a href="#sec-team1">The first team build</a></td></tr>
+      <tr><td>Second team: a fresh agent per task</td><td>Claude Haiku 5.5</td><td class="n">33 min</td><td class="n">$2.70</td><td class="n">1</td><td><a href="#sec-team2">The second team build</a></td></tr>
+      <tr><td>One agent, working through the task list</td><td>Claude Sonnet 5.5</td><td class="n">46 min</td><td class="n">$5.08</td><td class="n">2</td><td>First tab</td></tr>
+      <tr><td>Sonnet team: one session per builder</td><td>Claude Sonnet 5.5</td><td class="n">16 min</td><td class="n">$4.90</td><td class="n">1</td><td><a href="#sec-teamsonnet">The Sonnet team build</a></td></tr>
+      <tr><td>Vibe build: one agent, one paragraph, no plan</td><td>Claude Haiku 5.5</td><td class="n">8 min</td><td class="n">$0.40</td><td class="n">7</td><td><a href="#sec-vibe">Vibe coding, or layers</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Each build was run once. The sections further down explain what each run changed and why before giving its results. The vibe build's app has fewer features than the others, because its one paragraph asked for fewer.</p>
 </section>
 
 <section>
@@ -720,7 +733,7 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   <p class="prose">Not scheduled. Probing the Macs needs an agent program installed on each, and a decision on whether the MacBook Air takes part. The Mac mini has not yet run the one small model that qualifies on the MacBook Pro.</p>
 </section>
 
-<section>
+<section id="sec-team1">
   <h2>The first team build: Claude Haiku agents rebuilt the first app</h2>
   <p class="prose">Run late on 29 December 2026. The team rebuilt the same first app, from the same 26 tasks, that one Haiku agent built alone (first tab), so the two can be set side by side. It is a first run on a known app, not yet the larger test described above. One agent wrote the agreement on how the parts fit. Six agents then built at the same time, each with its own group of tasks and its own copy of the files. One agent joined the six parts and repaired what did not fit. The same checks the solo builds faced were then run, and four more agents fixed the faults those checks found, again at the same time.</p>
   <div class="tiles" style="margin-top:.2rem">
@@ -778,7 +791,7 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   </figure>
 </section>
 
-<section>
+<section id="sec-team2">
   <h2>The second team build: a fresh agent for each task</h2>
   <p class="prose">The first team build cost two and a half times the solo build, and nearly all of the extra came from one cause: each builder did all of its tasks in one long session, the session grew past 100,000 tokens, and every reply after that was charged at five times the rate. The second team build, run on 30 December 2026, changed one thing to test that. Each task went to a fresh agent, which read a short hand-over note left by the agent before it and wrote one for the next. The team was otherwise the same: one agent writes the agreement, six groups of tasks are built at the same time, one agent joins them. All agents were Claude Haiku 5.5 again, and the same checks were run on the result.</p>
   <p class="prose">Three things could have happened. The cost could fall, if short sessions stay under the price step. The clock time could rise, because every fresh agent has to read the files again and 26 hand-overs take time. And the faults could go either way: a fresh agent sees less of what came before, but it also starts from a written note and not from a long, crowded memory.</p>
@@ -815,7 +828,7 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   </figure>
 </section>
 
-<section>
+<section id="sec-teamsonnet">
   <h2>The Sonnet team build: the fastest solo builder, as a team</h2>
   <p class="prose">Claude Sonnet 5.5 was the fastest of the solo builds: 46 minutes for all 26 tasks, at $5.08, with two faults at the first check. On 30 December 2026 a team of Sonnet agents built the same app the way the first Haiku team did: one agent writes the agreement, six builders each do a whole group of tasks in one session at the same time, one agent joins. Nothing else was changed, so the run answers two questions. Does a team still save time when the solo builder is already quick? And does the team cost more, as it did for Haiku? Sonnet has no higher price for long sessions, so the cause of the Haiku team's extra cost is absent here.</p>
   <div class="tiles" style="margin:.2rem 0 1rem">
@@ -848,7 +861,7 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   </div>
 </section>
 
-<section>
+<section id="sec-vibe">
   <h2>"Vibe coding", or an app split into layers with an agent on each?</h2>
   <p class="prose">There are two ways people talk about building software with AI agents. In "vibe coding", a person describes the app in a few sentences, lets one agent write all of it, looks at what comes out and asks for changes. Nothing is planned in advance: no list of tasks, no tests written first, no decision about which part does what. The other way treats the app as a set of layers decided beforehand, such as the location maths, the hunt server and the live page, writes down how the layers meet, and gives each layer to its own agent. This project has now run all three. The vibe build was run on 30 December 2026: one Claude Haiku 5.5 agent was given one paragraph describing the app, the folder of map display parts, and the words "Make it good". It had no rules file, no task list and no tests to pass, and nobody answered questions or asked for changes. Its app was then put through the same checks as the others, adjusted only for the names it chose for its own addresses.</p>
   <div class="cards" style="margin-top:.4rem">
@@ -1157,7 +1170,7 @@ for (const [k, what, st, min, tok, note, waste] of T) {
   }
   btns.forEach((b, i) => { b.addEventListener("click", () => show(b.dataset.tab, true));
     b.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length]; n.focus(); show(n.dataset.tab, true); } }); });
-  const fromHash = () => { if (location.hash === "#team") { show("team", false); window.scrollTo(0, 0); } };
+  const fromHash = () => { if (location.hash === "#team") { show("team", false); window.scrollTo(0, 0); }  else if (location.hash.indexOf("#sec-") === 0) { const t = document.getElementById(location.hash.slice(1)); if (t) { show("team", false); t.scrollIntoView(); } } };
   window.addEventListener("hashchange", fromHash); fromHash();
 })();
 
