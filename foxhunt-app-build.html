@@ -692,6 +692,10 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
   </div>
   <p class="legend"><span><i style="background:var(--bar-haiku)"></i>Claude Haiku, a task</span><span><i style="background:var(--bar-cloud)"></i>Claude Haiku, a stage that cannot be shared out: the agreement, the joining</span><span><i class="gapkey"></i>Waiting while the checks ran</span></p>
   <p class="sub">Every lane is one agent, except the last, which is four fixers at once. A builder's blocks end where it saved each task; its last block includes writing its hand-over note. The dollar figures count up at the published price per token as each agent works.</p>
+  <h3 style="margin-top:1.2rem">Cost against time</h3>
+  <p class="sub" style="margin-top:0">The same two builds with the clock along the bottom and the dollars spent so far up the side. A steep line is money being spent fast; a flat stretch is waiting while the checks ran. The dot on each line is where all 26 tasks were done. The team's line climbs about six times as steeply while its six builders work, and stops less than half-way along. Point at the drawing to read both totals at any minute.</p>
+  <div class="scroll"><svg class="tokviz" id="teamcost" viewBox="0 0 940 380" role="img" aria-label="Dollars spent against minutes on the clock. The Haiku team's line rises steeply to $3.17 at 31 minutes, is flat during the checks, and ends at $3.24 at 42 minutes. One Haiku alone rises slowly to $1.25 at 80 minutes and ends at $1.27 at 88 minutes."></svg></div>
+  <p class="legend"><span><i style="background:var(--bar-cloud)"></i>Haiku team</span><span><i style="background:var(--bar-haiku)"></i>One Haiku alone</span><span>● all 26 tasks done</span></p>
   <h3 style="margin-top:1.2rem">Each stage</h3>
   <div class="scroll"><table class="plain">
     <thead><tr><th>Stage</th><th class="n">Agents</th><th class="n">Clock time</th><th class="n">Working time, all agents added</th><th class="n">Cost</th></tr></thead>
@@ -1124,6 +1128,22 @@ document.getElementById("teamdone").textContent = PROBE_RUNS.length;
   let raf = 0;
   el("teamgo").addEventListener("click", () => { cancelAnimationFrame(raf); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { show(END); return; }
     const t0 = performance.now(), dur = 12000; const step = t => { const m = Math.min(END, END * (t - t0) / dur); show(m); if (m < END) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
+  { // Cost against time: dollars spent so far, by minute on the clock.
+    const svg = el("teamcost"), NS = "http://www.w3.org/2000/svg", mk = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+    const X0 = 64, X1 = 760, Y0 = 330, Y1 = 24, XM = 100, YM = 3.5, x = m => X0 + (X1 - X0) * m / XM, y = d => Y0 - (Y0 - Y1) * d / YM;
+    for (let d = 0; d <= 3; d++) svg.append(mk("path", { class: "lead", d: "M" + X0 + " " + y(d) + " L" + X1 + " " + y(d), style: "opacity:.45" }), mk("text", { x: X0 - 8, y: y(d) + 5, "text-anchor": "end", class: "num dim" }, "$" + d));
+    for (let m = 0; m <= XM; m += 20) svg.append(mk("path", { class: "lead", d: "M" + x(m) + " " + Y0 + " L" + x(m) + " " + (Y0 + 5) }), mk("text", { x: x(m), y: Y0 + 22, "text-anchor": "middle", class: "num dim" }, m ? m + " min" : "0"));
+    svg.append(mk("text", { x: X0 - 8, y: Y1 - 8, "text-anchor": "end", class: "dim" }, "Spent"), mk("text", { x: (X0 + X1) / 2, y: Y0 + 44, "text-anchor": "middle", class: "dim" }, "Minutes on the clock, both starting together"));
+    const S = [["team", "Haiku team", "var(--bar-cloud)", 31.2], ["solo", "One Haiku alone", "var(--bar-haiku)", 79.7]];
+    for (const [side, name, c, built] of S) { const end = last(side); let d = ""; for (let m = 0; m <= end + 0.001; m += 0.25) d += (d ? " L" : "M") + x(m).toFixed(1) + " " + y(spent(side, m)).toFixed(1);
+      svg.append(mk("path", { d, fill: "none", stroke: c, "stroke-width": 2.5, "stroke-linejoin": "round" }), mk("circle", { cx: x(built), cy: y(spent(side, built)), r: 5.5, fill: c, stroke: "var(--card)", "stroke-width": 2 }), mk("circle", { cx: x(end), cy: y(spent(side, end)), r: 3, fill: c }));
+      svg.append(mk("text", { x: x(end) + 10, y: y(spent(side, end)) - 6, style: "font-weight:700" }, name), mk("text", { x: x(end) + 10, y: y(spent(side, end)) + 12, class: "num" }, usd(spent(side, end)) + " at " + hm(end)));
+      svg.append(mk("text", { x: x(built) - 10, y: y(spent(side, built)) - 12, "text-anchor": "end", class: "num dim" }, "26 tasks: " + usd(spent(side, built)) + ", " + hm(built))); }
+    const line = mk("path", { class: "lead", style: "display:none" }), read = mk("text", { x: X0 + 10, y: Y1 + 4, class: "num", style: "display:none" }), hit = mk("rect", { x: X0, y: Y1, width: X1 - X0, height: Y0 - Y1, fill: "transparent" }); svg.append(line, read, hit);
+    hit.addEventListener("mousemove", e => { const p = svg.getScreenCTM().inverse(), m = Math.max(0, Math.min(XM, (e.clientX * p.a + p.e - X0) / (X1 - X0) * XM)); line.setAttribute("d", "M" + x(m) + " " + Y1 + " L" + x(m) + " " + Y0); line.style.display = read.style.display = "";
+      read.textContent = "At " + hm(m) + ": team " + usd(spent("team", m)) + (m >= last("team") ? " (finished)" : "") + ", alone " + usd(spent("solo", m)) + (m >= last("solo") ? " (finished)" : ""); });
+    hit.addEventListener("mouseleave", () => { line.style.display = read.style.display = "none"; });
+  }
   show(END);
 })();
 
