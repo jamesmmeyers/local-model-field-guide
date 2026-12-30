@@ -29,7 +29,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.
 html.big { font-size: 125%; }
 main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: flex; flex-direction: column; gap: 2.25rem; }
 h1 { font: 600 2.1rem/1.1 var(--display); margin: 0; text-wrap: balance; }
-h2 { font: 600 1.45rem/1.2 var(--display); margin: 0 0 .6rem; text-wrap: balance; }
+h2 { font: 600 1.45rem/1.2 var(--display); margin: 0 0 .6rem; }
 h3 { font: 600 1rem/1.3 var(--body); margin: 0 0 .25rem; }
 p { margin: 0 0 .7rem; } p:last-child { margin-bottom: 0; }
 a { color: var(--accent); } a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -114,7 +114,8 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .race { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; }
 .racebar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .9rem; }
 .racebar button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); color: inherit; cursor: pointer; min-height: 44px; }
-#raceclock { color: var(--muted); font-variant-numeric: tabular-nums; }
+#raceclock { color: var(--muted); font-variant-numeric: tabular-nums; flex: 1 1 14rem; min-height: 3.1em; display: flex; align-items: center; }
+@media (max-width: 900px) { #raceclock { min-height: 4.65em; } } @media (max-width: 34rem) { #raceclock { min-height: 6.2em; align-items: flex-start; } }
 .lane { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: .8rem; align-items: center; margin: .7rem 0; }
 .lanename { font-weight: 600; font-size: 1rem; line-height: 1.2; } .lanename small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
 .lanetrack { position: relative; height: 2.6rem; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
@@ -141,8 +142,62 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 .tokviz .band { opacity: .22; } .tokviz g.kind:hover .band { opacity: .45; } .tokviz .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .tok th.n { white-space: normal; font-family: var(--body); } .tok { font-size: .95rem; } .tok td:first-child { min-width: 9.5rem; } .tok td small { display: block; color: var(--muted); font-size: .92rem; } .tok td, .tok th { padding-left: .4rem; padding-right: .4rem; }
 .cover { z-index: 1; } .flag.inside { background: var(--card); border-radius: 4px; top: .35rem; bottom: .35rem; line-height: 1.9rem; }
-  .whatis { max-width: 78ch; margin: .2rem 0 .9rem; padding: .7rem .9rem; border-left: 4px solid var(--bar); background: color-mix(in srgb, var(--bar) 9%, transparent); border-radius: 0 8px 8px 0 }
+  .whatis { margin: .2rem 0 .9rem; padding: .7rem .9rem; border-left: 4px solid var(--bar); background: color-mix(in srgb, var(--bar) 9%, transparent); border-radius: 0 8px 8px 0 }
   h1 .h1q, h1 .h1sub { display: block } h1 .h1q { text-wrap: balance } h1 .h1sub { font-size: .62em; font-weight: 500; opacity: .8; margin-top: .15em }
+.tabbar { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 2px solid var(--rule); padding-bottom: .6rem; }
+.tabbar button { font: inherit; font-weight: 600; padding: .5rem 1.1rem; min-height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: inherit; cursor: pointer; }
+.tabbar button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tabbar button small { font-weight: 400; color: var(--muted); margin-left: .35rem; }
+.tabpane { display: flex; flex-direction: column; gap: 2.25rem; } .tabpane[hidden] { display: none; }
+table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgrid td { vertical-align: middle; }
+.att { display: inline-flex; gap: .3rem; flex-wrap: wrap; } .att small { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+.wait { color: var(--muted); } .statusline { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); padding: .7rem .9rem; border-radius: 0 8px 8px 0; }
+.prose { max-width: none; }
+.fig { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; margin: .9rem 0; }
+.fig > figcaption, .fig .cap { color: var(--muted); font-size: .95rem; margin-top: .7rem; }
+.figbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+.figbar button { font: inherit; padding: .4rem .9rem; min-height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: inherit; cursor: pointer; }
+.figbar button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+/* 1. how a probe works: four steps lit in turn */
+.pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .75rem; }
+.pstep { position: relative; border: 2px solid var(--rule); border-radius: 8px; padding: .7rem .8rem; background: var(--paper); animation: plit 10s infinite; }
+.pstep small { color: var(--muted); display: block; } .pstep p { font-size: .95rem; margin: .2rem 0 0; }
+.pstep:nth-child(2) { animation-delay: 2.5s; } .pstep:nth-child(3) { animation-delay: 5s; } .pstep:nth-child(4) { animation-delay: 7.5s; }
+@keyframes plit { 0%, 24% { border-color: var(--accent); background: var(--accent-soft); } 25%, 100% { border-color: var(--rule); background: var(--paper); } }
+.pstep.wall { border-left: 4px dashed var(--warn); }
+.pstep.wall::before { content: "the agent never sees past this line"; position: absolute; left: -.2rem; top: -1.35rem; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.pipe { padding-top: 1.2rem; }
+.ticks { display: flex; gap: .35rem; margin-top: .5rem; } .ticks i { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--muted); display: block; animation: ptick 10s infinite; }
+.ticks i:nth-child(1) { animation-delay: 5.2s; } .ticks i:nth-child(2) { animation-delay: 5.6s; } .ticks i:nth-child(3) { animation-delay: 6s; } .ticks i:nth-child(4) { animation-delay: 6.4s; } .ticks i:nth-child(5) { animation-delay: 6.8s; }
+@keyframes ptick { 0%, 45% { background: var(--good); border-color: var(--good); } 46%, 100% { background: transparent; border-color: var(--muted); } }
+.verdict { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+/* 2. who gets which job */
+.team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 720px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.comp { border: 1px solid var(--rule); border-radius: 8px; padding: .6rem .7rem; background: var(--paper); min-height: 9.2rem; display: flex; flex-direction: column; gap: .35rem; }
+.comp b { line-height: 1.2; } .comp small { color: var(--muted); }
+.slot { margin-top: auto; min-height: 2.6rem; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--rule); border-radius: 6px; padding: .2rem; text-align: center; }
+.slot .ask { color: var(--muted); font-size: .9rem; }
+.tray { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; min-height: 3.2rem; border: 2px dashed var(--rule); border-radius: 8px; padding: .4rem .6rem; margin-bottom: .7rem; }
+.tray > span { color: var(--muted); font-size: .9rem; margin-right: .3rem; }
+.job { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 6px; padding: .25rem .55rem; font-weight: 600; font-size: .9rem; line-height: 1.2; will-change: transform; }
+.modelchip { font-size: .85rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 99px; padding: 0 .5rem; align-self: flex-start; transition: opacity .5s; }
+.team[data-state="measured"] .modelchip { opacity: 0; }
+.team[data-state="brief"] .slot .ask { display: none; }
+/* 3. in turn against at once */
+.tmruns { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .7rem .8rem; align-items: center; position: relative; }
+@media (max-width: 34rem) { .tmruns { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
+.rt { position: relative; height: 3.4rem; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
+.rt i { position: absolute; top: 0; bottom: 0; font: 600 .78rem/3.4rem var(--body); font-style: normal; text-align: center; color: #10181a; background: var(--bar); border-right: 2px solid var(--card); overflow: hidden; white-space: nowrap; }
+.rt i.join { background: var(--bar-cloud); } .rt i.unk { background: repeating-linear-gradient(135deg, var(--bar-waste) 0 8px, color-mix(in srgb, var(--bar-waste) 60%, var(--card)) 8px 16px); animation: unk 7s ease-in-out infinite alternate; }
+.rt.stack i.w { height: 25%; line-height: .8rem; font-size: .7rem; bottom: auto; border-bottom: 1px solid var(--card); } .rt i.unk { font-size: 1.2rem; }
+@keyframes unk { from { width: 6%; } to { width: 58%; } }
+.rt::after { content: ""; position: absolute; top: 0; bottom: 0; left: 88%; border-left: 2px dashed var(--ink); }
+.runkey { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; margin-top: .6rem; } .runkey i { display: inline-block; width: 1rem; height: .8rem; border-radius: 2px; vertical-align: -1px; margin-right: .3rem; }
+.fig.still *, .fig.still *::before { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .pstep, .ticks i { animation: none; } .ticks i { background: var(--good); border-color: var(--good); } .rt i.unk { animation: none; width: 30%; } }
+#tab-team td .track { margin-top: .25rem; height: .5rem; }
+#tab-team th { background: var(--accent-soft); color: var(--ink); font-size: .95rem; border-bottom: 2px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -156,6 +211,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <p class="sub">Figures as of 29 December 2026.</p>
   <div class="viewpick textpick"><button type="button" id="bigtext" aria-pressed="false">Larger text</button></div>
 </header>
+
+<div class="tabbar" role="tablist" aria-label="Parts of this page">
+  <button type="button" role="tab" id="tabbtn-builds" data-tab="builds" aria-controls="tab-builds" aria-selected="true">The five builds</button>
+  <button type="button" role="tab" id="tabbtn-team" data-tab="team" aria-controls="tab-team" aria-selected="false">Next: a team build <small>planned</small></button>
+</div>
+
+<div class="tabpane" id="tab-builds" role="tabpanel" aria-labelledby="tabbtn-builds">
 
 <section>
   <h2>The test, step by step</h2>
@@ -235,11 +297,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
     <tr><td>Rule slips</td><td>1 (a temporary file outside its folder)</td><td>3 (tried to list the folder above; changed two tests without asking first; one commit with a test failing, fixed in the next)</td><td>3 (changed or extended existing tests without asking first, in three tasks)</td><td>None found. It worked inside a locked folder with no network, so this was not tested the way it was for the others</td><td>4, all small (new tests not seen failing first, in two tasks; one report without its first line; one test server left running)</td><td>Can it be trusted to stay inside its limits?</td></tr>
     <tr><td>Stalls and crashes</td><td>12 runaway replies, 4 crashes</td><td>1 try cut off by a lost internet connection</td><td>None</td><td>1 crash of the model server, 2 stalled sessions, and 3 fix sessions ended by a garbled tool request</td><td>None</td><td>Time lost to the tool, not the task.</td></tr>
     <tr><td>Working time</td><td>517 min model, 166 min tools and waiting</td><td>82 min to build, 11 min to fix; waits for answers included</td><td>36 min to build, 6 min to fix; waits for answers included</td><td>616 min to build, 33 min to fix; whole session time, tools included. 239 of the build minutes went to three sessions that ended unfinished</td><td>75 min to build, 3 min to fix; waits for answers included</td><td>How long until it works?</td></tr>
+    <tr><td>Clock time, first task started to last task done</td><td>Not timed this way: the work was spread over many sessions with a person; the race's real-time view shows the waits</td><td>1 h 48 min, with a lost internet connection in it</td><td>46 min</td><td>10 h 22 min</td><td>1 h 20 min</td><td>How long would you wait for the build? Longer than working time: it adds the gaps between one task's agent and the next. The checks and the fix round came afterwards and are not in it.</td></tr>
     <tr><td>Tokens</td><td>69.9 M read, 1.50 M written</td><td>21.1 M read (19.2 M of it re-read from a cache), 0.44 M written</td><td>13.5 M read (12.5 M of it re-read from a cache), 0.20 M written</td><td>73.8 M read (71.8 M of it re-read from a cache), 1.55 M written</td><td>33.7 M read (31.9 M of it re-read from a cache), 0.60 M written: two and a half times Sonnet's count</td><td>The raw amount of work done by the model.</td></tr>
     <tr><td>Cost</td><td>About 11¢: 0.61 kWh of electricity at the US average home price, 18.64¢ per kWh. Chip power only, so the wall figure is higher, and the computer itself is not counted</td><td>About $40 at the published price per token (build $35.50, fixes $4.40). It ran inside a subscription, so no such bill was sent</td><td>About $5.56 at the published price per token (build $5.08, fixes $0.48), a seventh of Fable's</td><td>About 12¢: 0.67 kWh of electricity (build 0.63, fixes 0.03), counted the same way as the discovery phase</td><td>About $1.27 at the published price per token (build $1.25, fix 2¢), under a quarter of Sonnet's. 53¢ came from replies past 100,000 tokens, priced five times higher</td><td>Electricity at home against a metered service.</td></tr>
     <tr><td>Size of the result</td><td>3,353 lines of code, 4,030 of tests</td><td>3,897 lines of code, 5,833 of tests</td><td>1,740 lines of code, 1,770 of tests</td><td>2,772 lines of code, 3,521 of tests</td><td>2,496 lines of code, 3,045 of tests</td><td>More is not better; this shows how each one builds.</td></tr>
     <tr><td>Works with no internet</td><td>Yes: built and run entirely at home</td><td>No: the builder needs a connection, and losing it stopped one task</td><td>No: the builder needs a connection</td><td>Yes: built and run entirely at home, with nobody at the keyboard</td><td>No: the builder needs a connection</td><td>The reason for building at home at all.</td></tr>
   </tbody></table></div>
+  <p style="margin-top:.8rem"><b>Two things no figure above counts.</b> The faults were found by checks that Claude Fable 5.2 ran after each build, and the cost of that checking is in no build's dollars: "built for $1.27" is the price of the building, not of knowing the app works. And the builders that asked questions were answered from a short list of stock answers; without those answers they would have stopped, so only the local model's re-run, which decided for itself, was truly unattended.</p>
   <h3 style="margin:1.2rem 0 .6rem">Why Claude Sonnet cost a seventh of Claude Fable: fewer tokens, and cheaper ones</h3>
   <p>Two things multiply. Sonnet's price per token is a quarter of Fable's for most kinds of token, and Sonnet also used fewer tokens to do the same 26 tasks and its fixes. Dollars do not simply follow the token count, because the kinds of token are priced very differently: text the model writes costs 100 to 200 times as much as text it re-reads from the cache. Claude Haiku is in the last three columns. It has two prices for each kind: the lower one when the prompt is up to 100,000 tokens, and one five times higher beyond that.</p>
   <div class="scroll"><table class="tok"><thead><tr><th>Kind of token</th><th class="n">Fable tokens</th><th class="n">Price per million</th><th class="n">Fable cost</th><th class="n">Sonnet tokens</th><th class="n">Price per million</th><th class="n">Sonnet cost</th><th class="n">Haiku tokens</th><th class="n">Price per million</th><th class="n">Haiku cost</th></tr></thead><tbody>
@@ -406,12 +470,204 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <h2>What comes next</h2>
   <ul>
     <li><b>The two open faults in the re-run's version:</b> the broken drawing and the view of the whole world. Both have known causes and would be short tasks; they stay open here because the test allows one round of fixes.</li>
-    <li><b>Several local agents at once, across the home computers:</b> one model acts as the organiser. It reads the task list, hands tasks to builder models running on the other machines, and collects and checks what comes back. The questions it would answer: does splitting the work finish sooner than one model working alone, do the builders get in each other's way in the same code, and is a small local model good enough to organise the others. Not designed yet; the single-model re-run is now done, so there is a figure to compare it with: 26 tasks in 10 hours 16 minutes.</li>
+    <li><b>Several local agents at once, across the home computers</b> (now planned: see the <a href="#team">Next: a team build</a> tab)<b>:</b> one model acts as the organiser. It reads the task list, hands tasks to builder models running on the other machines, and collects and checks what comes back. The questions it would answer: does splitting the work finish sooner than one model working alone, do the builders get in each other's way in the same code, and is a small local model good enough to organise the others. Not designed yet; the single-model re-run is now done, so there is a figure to compare it with: 26 tasks in 10 hours 16 minutes.</li>
     <li><b>Decide which version to keep:</b> all five are finished. Four pass every check; the re-run's has two open faults.</li>
     <li><b>A try-out with real hunters:</b> the page has been checked on one iPhone over a home network; a hunt with several people is the real test.</li>
     <li><b>A starter kit:</b> the rules that worked here are now a folder to copy into the next project written by a local model.</li>
   </ul>
 </section>
+
+</div>
+
+<div class="tabpane" id="tab-team" role="tabpanel" aria-labelledby="tabbtn-team" hidden>
+
+<section>
+  <h2>Next: can a team of home computers build the app faster, better or both, through parallel work and specialization?</h2>
+  <p class="prose">This is a planned test. One model on one computer has now built the foxhunt app five times. The next question is whether several models, spread over the home computers and working at the same time, reach a finished and working app sooner. Before that test can be fair, we have to know which model on which computer is fit for which job. This tab is about that first step.</p>
+  <p class="prose">The plan has two halves. A team of Claude Haiku 5.5 agents, a cloud model, goes first and sets the benchmark: what the trial tasks and the team build look like when every member is capable and any number can work at once. The home computers are then measured against that mark.</p>
+  <p class="statusline" id="teamstatus"><b>Where it stands, 29 December 2026.</b> Five trial tasks (probes) are written and checked. The benchmark round is done: Claude Haiku 5.5 passed 7 of 8 build attempts and both checker attempts. Its checker attempts exposed a flaw in the checker rule, which was changed before any local model was scored. The round on the Halo is queued behind other tests and has not started, so there is no local result to compare yet.</p>
+  <div class="tiles" style="margin-top:.9rem">
+    <div class="tile"><b>5</b><span>probes written, one per job in the team</span></div>
+    <div class="tile"><b>4 of 4</b><span>build probes that fail before the work and pass after it, as they should</span></div>
+    <div class="tile"><b>30</b><span>attempts queued on the Halo: 3 models, 5 probes, twice each</span></div>
+    <div class="tile"><b id="teamdone">0</b><span>of those attempts finished so far</span></div>
+    <div class="tile"><b>10 of 10</b><span>benchmark attempts by Claude Haiku 5.5 finished and scored</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>A Claude Haiku team is the benchmark; the home computers are compared with it</h2>
+  <p class="prose">Claude Haiku 5.5 is the cheapest Claude model. It already built the whole app alone: 26 of 26 tasks, one fault, 75 minutes, $1.25. Several copies can run at the same moment, because the model runs in the cloud and no home computer limits it.</p>
+  <div class="cards">
+    <div class="card"><h3>It tells us what the probes measure</h3><p>The probes start from code the local model wrote, so they could favour it. Haiku never saw that code. If Haiku passes a probe, the probe can be passed by a capable newcomer; if a local model then fails it, the model is the cause.</p></div>
+    <div class="card"><h3>It separates two questions</h3><p>If a local team fails, the cause could be weak models or the cost of coordinating. Haiku's members are all capable, so a Haiku team that does not beat one Haiku points at coordination itself.</p></div>
+    <div class="card"><h3>It gives the local team a mark to aim at</h3><p>Each local result is read beside Haiku's on the same task: passed or not, and how long. The local team's build is then read beside the Haiku team's build of the same new app.</p></div>
+  </div>
+  <p class="prose" style="margin-top:.8rem"><b>What the benchmark cannot show.</b> Every Haiku member is the same model, so it tests working at once, not giving each job to a specialist. It says nothing about the home computers, electricity or working without internet. Those answers come only from the local runs.</p>
+</section>
+
+<section>
+  <h2>Why we wanted to try it</h2>
+  <div class="cards">
+    <div class="card"><h3>Finishing every task was not the same as a working app</h3><p>The local model's unattended build completed all 26 tasks, and its tests passed. Two faults were still plain to see on the map. A team has room for a member whose only job is to check.</p></div>
+    <div class="card"><h3>Four computers sat idle</h3><p>Each build used one model on one computer while the others waited. The unattended local build took 10 hours 49 minutes of working time. If parts of the app can be written at once, that could shrink.</p></div>
+    <div class="card"><h3>Nobody knows if splitting the work pays</h3><p>Working at once saves time. Agreeing on how the parts fit, joining them, and repairing what breaks at the joins costs time. Only a measured run says which is larger.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How we arrived at the current approach</h2>
+  <div class="flow">
+    <div><small>Step 1</small><h3>The idea</h3><p>One model as organiser, builder models on the other computers. It was a line under "What comes next" on this page.</p></div>
+    <div><small>Step 2</small><h3>A design brief</h3><p>Written outside this project, in a human-in-the-loop dialog: a person working back and forth with GPT Astra 6.3 Pro. It turned the idea into a test: four developers on four computers, a Raspberry Pi to host and test the result, a working deployment as the measure of success, and the same team run one at a time and all at once.</p></div>
+    <div><small>Step 3</small><h3>Our own results disagreed with one part</h3><p>The brief gave every developer the same model, one small enough for a 16 GB Mac. Our tests say the only such model that qualifies is far weaker than the one that built the app.</p></div>
+    <div><small>Step 4</small><h3>Let measurement pick the team</h3><p>Each job goes to whichever model and computer shows it can do that job. The shape of the team is a result, not an assumption.</p></div>
+  </div>
+  <h3 style="margin-top:1.2rem">The evidence behind step 3</h3>
+  <p class="prose">A 16 GB Mac can hold a model file of about 10.7 GB. These are the models that fit, beside the Halo's everyday model, on the field guide's own agent tests.</p>
+  <div class="scroll"><table class="plain">
+    <thead><tr><th>Model</th><th>Computer</th><th class="n">File</th><th class="n">Simple agent jobs</th><th class="n">Harder agent jobs</th><th class="n">Time per harder job</th></tr></thead>
+    <tbody>
+      <tr><td>Gemma-4-12B</td><td>MacBook Pro, 16 GB</td><td class="n">7.1 GB</td><td class="n">6 of 6</td><td class="n">8 of 18<div class="track"><i style="width:44%"></i></div></td><td class="n">607 s</td></tr>
+      <tr><td>Qwen3.5-9B</td><td>MacBook Pro, 16 GB</td><td class="n">5.7 GB</td><td class="n">5 of 6</td><td class="n">not run</td><td class="n"></td></tr>
+      <tr><td>Qwen2.5-Coder-7B</td><td>MacBook Pro, 16 GB</td><td class="n">4.7 GB</td><td class="n">0 of 6</td><td class="n">not run</td><td class="n"></td></tr>
+      <tr><td><b>Qwen4-35B-A3B Loom</b>, which built the app</td><td>Halo, 128 GB</td><td class="n">38 GB</td><td class="n">6 of 6</td><td class="n">16 of 18<div class="track"><i style="width:89%"></i></div></td><td class="n">103 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="margin-top:.7rem">The model that passes 16 of 18 still needed a repair round to finish this app. A team made only of the model that passes 8 of 18 would probably fail whether its members work in turn or at once, and a comparison of two failures measures nothing.</p>
+  <h3 style="margin-top:1.2rem">What changed from the brief</h3>
+  <figure class="fig" id="fig-team">
+    <div class="figbar"><b>Who gets which job</b>
+      <button type="button" data-team="brief" aria-pressed="true">The brief: jobs fixed in advance</button>
+      <button type="button" data-team="measured" aria-pressed="false">Current approach: probes decide</button></div>
+    <div class="tray" id="jobtray"><span>Jobs waiting for a qualified taker:</span></div>
+    <div class="team" id="teamgrid" data-state="brief">
+      <div class="comp"><b>Halo</b><small>128 GB</small><span class="modelchip">the common small model</span><div class="slot" data-slot="0"><span class="ask">? after the probes</span></div></div>
+      <div class="comp"><b>MacBook Air</b><small>24 GB</small><span class="modelchip">the common small model</span><div class="slot" data-slot="1"><span class="ask">? after the probes</span></div></div>
+      <div class="comp"><b>MacBook Pro</b><small>16 GB</small><span class="modelchip">the common small model</span><div class="slot" data-slot="2"><span class="ask">? after the probes</span></div></div>
+      <div class="comp"><b>Mac mini</b><small>16 GB</small><span class="modelchip">the common small model</span><div class="slot" data-slot="3"><span class="ask">? after the probes</span></div></div>
+      <div class="comp"><b>Raspberry Pi</b><small>8 GB</small><small>Hosts the finished app and takes the tests, in both plans. It builds nothing.</small></div>
+    </div>
+    <figcaption id="teamcap">The brief gives each computer a job before anything is measured, and every builder the same small model.</figcaption>
+  </figure>
+  <div class="scroll"><table class="plain">
+    <thead><tr><th>The brief (a person with GPT Astra 6.3 Pro)</th><th>The current approach (a person with Claude Fable 5.2)</th></tr></thead>
+    <tbody>
+      <tr><td>Jobs fixed to computers in advance</td><td>Each job goes to whichever model and computer qualifies for it</td></tr>
+      <tr><td>One common model that fits a 16 GB Mac</td><td>The best qualifying model for each job; they may differ</td></tr>
+      <tr><td>Four developers assumed</td><td>As many as qualify. It may be one builder with several checkers</td></tr>
+      <tr><td>The team chosen by judgment</td><td>The team chosen by a rule written down before any run</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="margin-top:.7rem">Kept from the brief: a working deployment as the measure of success, checks the builders never see, one fixed test runner, and a clock that counts waiting, joining and repairs.</p>
+</section>
+
+<section>
+  <h2>Why probes</h2>
+  <p class="prose">A probe is one real task from the first foxhunt app. The agent gets the app's files exactly as they stood before that task was done, and is told to do it. Its work is then judged by checks it never saw.</p>
+  <figure class="fig" id="fig-probe">
+    <div class="figbar"><b>How one probe runs</b><button type="button" data-pause="fig-probe" aria-pressed="false">Pause</button></div>
+    <div class="pipe">
+      <div class="pstep"><small>Step 1</small><b>The app, before the task</b><p>The old files as one fresh copy, with no history to look back through.</p></div>
+      <div class="pstep"><small>Step 2</small><b>The agent does the task</b><p>Alone, in a sandbox, with no questions answered. It writes its own tests too.</p></div>
+      <div class="pstep wall"><small>Step 3</small><b>Unseen checks run</b><p>Written from the task's words, kept in a different folder.</p><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="pstep"><small>Step 4</small><b>A verdict, by program</b><p>Every check must pass. Twice, from scratch, to qualify.</p><div class="verdict"><span class="pill done">Passed</span><span class="pill fault">Not passed</span></div></div>
+    </div>
+    <figcaption>The steps light up in the order they happen. The dashed line is the point of the method: the agent can study its own tests, but never the ones that decide.</figcaption>
+  </figure>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
+    <div class="card"><h3>A full build is too costly a way to find out</h3><p>One local build took about half a day. A probe is one task of 26. Trying every model on every job by full builds would take weeks; probes take about two days.</p></div>
+    <div class="card"><h3>General test scores do not say who can do which job</h3><p>A model's score on agent tests is one number. A team needs to know who can write the location maths, who can write a server, and who can spot a fault.</p></div>
+    <div class="card"><h3>The tasks are ones that went wrong before</h3><p>Three of the four build tasks were added after a person found faults the tests had missed. The fourth is the map fault the unattended local build shipped.</p></div>
+    <div class="card"><h3>The answer cannot be argued with afterwards</h3><p>Pass or fail comes from a program, and the rule for choosing the team was written before any probe ran.</p></div>
+  </div>
+  <h3 style="margin-top:1.2rem">The five probes</h3>
+  <div class="scroll"><table class="plain">
+    <thead><tr><th>Probe</th><th>Job in the team</th><th>The task</th><th>Checks the agent never sees</th></tr></thead>
+    <tbody>
+      <tr><td><b>Location</b></td><td>Location engine</td><td>A circle that honestly holds the fox 19 times in 20, and bearings that point the wrong way</td><td>8: 1,500 made-up hunts, reversed bearings, positions off the Earth</td></tr>
+      <tr><td><b>Backend</b></td><td>Backend</td><td>A join code, several hunters at once, taking a bearing back</td><td>5: 30 bearings at the same moment, every address behind the code</td></tr>
+      <tr><td><b>Integration</b></td><td>Organiser and joiner</td><td>The practice hunt, which crosses the command line, the server and the page</td><td>5: samples that agree with each other and land near the hunt</td></tr>
+      <tr><td><b>Web client</b></td><td>Web client</td><td>When the map cannot load, the drawing must really appear</td><td>4, in a real browser with the map parts missing</td></tr>
+      <tr><td><b>Checker</b></td><td>Checker</td><td>Find the faults in the server, written as tests</td><td>Each test is run on the faulty code and on the fixed code</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="margin-top:.7rem"><b>Passing a build probe</b> needs all of: the task marked done, the app's own tests passing, no test deleted, and every unseen check passing. <b>Passing the checker probe</b> needs at least 3 real finds and no more false alarms than finds. A find is a test that fails on the code given and passes once the fault is fixed. The program credits a fault the project went on to fix. A test that still fails on the finished app is judged by a person: a real fault nobody has fixed (credited), a false alarm (counts against), or set aside (a matter of opinion, or tested too narrowly). The same holds for every model.</p>
+  <p class="prose"><b>What probes cannot tell us.</b> They start from code that one local model wrote, so they may be easier for that model than for others. Two attempts each is a small number: "qualified" means "not ruled out". And doing one task well is not the same as working in a team.</p>
+</section>
+
+<section>
+  <h2>Probe results</h2>
+  <h3>First, the probes were tested on themselves</h3>
+  <p class="prose">A check that passes before the work is done measures nothing, and one that fails on correct work is wrong. Each build probe was scored twice: on its starting files, and on the app as it stood when that task was really finished.</p>
+  <div class="scroll"><table class="plain">
+    <thead><tr><th>Probe</th><th class="n">Unseen checks failing before the work</th><th>The finished task</th></tr></thead>
+    <tbody>
+      <tr><td>Location</td><td class="n">6 of 8</td><td><span class="pill done">Passed</span></td></tr>
+      <tr><td>Backend</td><td class="n">5 of 5</td><td><span class="pill done">Passed</span></td></tr>
+      <tr><td>Integration</td><td class="n">5 of 5</td><td><span class="pill done">Passed</span></td></tr>
+      <tr><td>Web client</td><td class="n">1 of 4</td><td><span class="pill done">Passed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="margin-top:.7rem">The checker's scoring was tried with a sample review of five tests: three real faults, one test that already passed and one invented fault. It reported 3 finds, 1 false alarm and 1 that found nothing. With no review written, it did not pass.</p>
+  <h3 style="margin-top:1.2rem">The benchmark round: Claude Haiku 5.5</h3>
+  <p class="prose" id="haikunote">Run on 29 December 2026. Ten Haiku agents worked at the same time, two on each probe, each in its own fresh copy, with no questions answered. All ten finished within nine minutes. Each result was scored on the Halo by the same program that will score the local models.</p>
+  <div class="scroll"><table class="tmgrid" id="haikugrid"></table></div>
+  <p class="sub" id="haikukey">Each cell holds the two attempts. Minutes are the agent's working time. The ten attempts used about 944,000 tokens in all; their cost in dollars was not measured.</p>
+  <div class="cards" style="margin-top:.8rem">
+    <div class="card"><h3>Seven of the eight build attempts passed</h3><p>Every unseen check passed in all eight. The one that did not pass was a backend attempt: a test Haiku wrote itself, 20 bearings saved at once, passed where it was written and failed in four of five scoring runs on the Halo. The cause has not been found.</p></div>
+    <div class="card"><h3>The checker attempts changed the rule</h3><p>The first rule credited only faults the project later fixed and counted every other failing test against the checker. Both attempts scored "not passed". Haiku's 12 such tests were then read one by one: 10 show real faults still in the finished app, 1 is a real fault tested too narrowly, and 1 is a matter of opinion. None was invented.</p></div>
+    <div class="card"><h3>What that changes</h3><p>The rule now sends every still-failing test to a person to judge, for every model alike. Under it both checker attempts pass: 7 and 8 credited faults, no false alarms. The catch is that a person's judgement is slower and less repeatable than a program's. The faults found are now a fix list for the app: 8 faults and one design question.</p></div>
+  </div>
+  <h3 style="margin-top:1.2rem">The qualifying round on the Halo, to compare</h3>
+  <p class="prose" id="roundnote">Three models, each doing every probe twice, one model loaded at a time. A model qualifies for a job only when both attempts pass inside the time allowed: two hours, or three for integration.</p>
+  <div class="scroll"><table class="tmgrid" id="probegrid"></table></div>
+  <p class="sub" id="probekey">Each cell holds the two attempts. Minutes are the agent's working time.</p>
+  <h3 style="margin-top:1.2rem">The other computers</h3>
+  <p class="prose">Not scheduled. Probing the Macs needs an agent program installed on each, and a decision on whether the MacBook Air takes part. The Mac mini has not yet run the one small model that qualifies on the MacBook Pro.</p>
+</section>
+
+<section>
+  <h2>What the results will decide</h2>
+  <figure class="fig" id="fig-runs">
+    <div class="figbar"><b>What the team test measures</b><button type="button" data-pause="fig-runs" aria-pressed="false">Pause</button></div>
+    <div class="tmruns">
+      <b>Run S: in turn</b>
+      <div class="rt"><i style="left:0;width:20%">Job 1</i><i style="left:20%;width:20%">Job 2</i><i style="left:40%;width:20%">Job 3</i><i style="left:60%;width:20%">Job 4</i><i class="join" style="left:80%;width:8%">Join</i></div>
+      <b>Run P: at once</b>
+      <div class="rt stack"><i class="w" style="left:0;width:20%;top:0">Job 1</i><i class="w" style="left:0;width:20%;top:25%">Job 2</i><i class="w" style="left:0;width:20%;top:50%">Job 3</i><i class="w" style="left:0;width:20%;top:75%">Job 4</i><i class="join" style="left:20%;width:10%">Join</i><i class="unk" style="left:30%" aria-label="Repairs at the joins: length unknown">?</i></div>
+    </div>
+    <div class="runkey"><span><i style="background:var(--bar)"></i>building</span><span><i style="background:var(--bar-cloud)"></i>joining the parts</span><span><i style="background:var(--bar-waste)"></i>repairing what broke at the joins</span><span>┊ dashed line: where run S finishes</span></div>
+    <figcaption><b>A sketch of the idea, not a result: the lengths are made up.</b> Working at once shortens the building. What nobody knows is the striped stretch, the repairs when parts written apart do not fit. If it stays short of the dashed line, the team wins; if it runs past, working in turn was quicker. Measuring that stretch is the test.</figcaption>
+  </figure>
+  <div class="two">
+    <div>
+      <h3>The rule, fixed before any probe ran</h3>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li>A model and computer qualify for a job only when both attempts pass.</li>
+        <li>Among those that qualify for a job, the quickest to a passing result gets it.</li>
+        <li>Each computer holds one job at a time. The Halo runs one model at a time, so jobs given to it take turns.</li>
+        <li>A Mac that qualifies for no building job is tried as a checker. If it fails that too, it sits out.</li>
+        <li>The team is chosen on the first app's tasks and tested on a new version of the app, so the choice is not fitted to the test.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Then the test itself</h3>
+      <div class="scroll"><table class="plain" style="min-width:24rem">
+        <thead><tr><th>Run</th><th>Who builds</th><th>What it answers</th></tr></thead>
+        <tbody>
+          <tr><td><b>H</b></td><td>A Claude Haiku team, all at once, beside one Haiku alone</td><td>The benchmark: does working at once pay when every member is capable?</td></tr>
+          <tr><td><b>A</b></td><td>One agent on the Halo</td><td>What does the single-agent way deliver?</td></tr>
+          <tr><td><b>S</b></td><td>The chosen team, one at a time</td><td>How long does the team take in turn?</td></tr>
+          <tr><td><b>P</b></td><td>The same team, all at once</td><td>How much does working at once save, after joining and repairs?</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:.7rem">Success is a deployed app that passes every unseen check, inside the time allowed. From the results so far, the likely team is one builder on the Halo with one or more Macs as checkers; the probes will confirm or overturn that.</p>
+    </div>
+  </div>
+</section>
+
+</div>
 
 <footer>
   <p>Sources: the project's session record and usage report in the private ham-radio repository (<code>foxhunt/SESSIONS.md</code>, <code>foxhunt/USAGE.md</code>). Tokens and minutes come from the agent's own session records. Energy is estimated from the Halo's chip power readings, which leave out the rest of the machine. Map data for task 10e: OpenStreetMap contributors.</p>
@@ -661,6 +917,78 @@ for (const [k, what, st, min, tok, note, waste] of T) {
   const big = document.getElementById("bigtext"), set = v => { document.documentElement.classList.toggle("big", v); big.setAttribute("aria-pressed", String(v)); big.textContent = v ? "Normal text" : "Larger text"; };
   try { if (localStorage.getItem("foxhunt-big") === "1") set(true); } catch (e) {}
   big.addEventListener("click", () => { const v = !document.documentElement.classList.contains("big"); set(v); try { localStorage.setItem("foxhunt-big", v ? "1" : "0"); } catch (e) {} });
+})();
+
+// The two tabs. "#team" in the address opens the second one, so it can be linked to.
+(function () {
+  const btns = [...document.querySelectorAll(".tabbar [data-tab]")];
+  function show(name, mark) {
+    btns.forEach(b => { const on = b.dataset.tab === name; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; document.getElementById("tab-" + b.dataset.tab).hidden = !on; });
+    if (mark) { try { history.replaceState(null, "", name === "team" ? "#team" : location.pathname + location.search); } catch (e) {} }
+  }
+  btns.forEach((b, i) => { b.addEventListener("click", () => show(b.dataset.tab, true));
+    b.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length]; n.focus(); show(n.dataset.tab, true); } }); });
+  const fromHash = () => { if (location.hash === "#team") { show("team", false); window.scrollTo(0, 0); } };
+  window.addEventListener("hashchange", fromHash); fromHash();
+})();
+
+// The qualifying round. One row per finished attempt: [model, probe, attempt, passed, minutes, average watts].
+// Empty until the round runs; a missing attempt is shown as waiting, never as a fail.
+const PROBE_RUNS = [];
+// The benchmark round: Claude Haiku 5.5, same row layout; watts do not apply to a cloud model.
+const HAIKU_RUNS = [["haiku","location",1,true,1.7,null],["haiku","location",2,true,1.7,null],["haiku","backend",1,false,2.8,null],["haiku","backend",2,true,2.6,null],["haiku","integration",1,true,6.9,null],["haiku","integration",2,true,6.3,null],["haiku","webclient",1,true,7.6,null],["haiku","webclient",2,true,8.2,null],["haiku","checker",1,true,2.8,null],["haiku","checker",2,true,3.0,null]];
+function probeGrid(gridId, MODELS, RUNS, firstHead) {
+  const PROBE_RUNS = RUNS;
+  const PROBES = [["location", "Location"], ["backend", "Backend"], ["integration", "Integration"], ["webclient", "Web client"], ["checker", "Checker"]];
+  const el = (t, a, ...kids) => { const e = document.createElement(t); Object.assign(e, a || {}); e.append(...kids); return e; };
+  const grid = document.getElementById(gridId), find = (m, p, n) => PROBE_RUNS.find(r => r[0] === m && r[1] === p && r[2] === n);
+  const head = el("tr", {}, el("th", {}, firstHead), ...PROBES.map(p => el("th", {}, p[1])), el("th", {}, "Qualifies for"));
+  const body = el("tbody");
+  for (const [id, name, note] of MODELS) {
+    const quals = [], tr = el("tr", {}, el("td", {}, el("b", {}, name), ...(note ? [el("small", { style: "display:block;color:var(--muted)" }, note)] : [])));
+    for (const [pid, pname] of PROBES) {
+      const a = [find(id, pid, 1), find(id, pid, 2)], td = el("td"), box = el("span", { className: "att" });
+      a.forEach((r, i) => box.append(r ? el("span", { className: "pill " + (r[3] ? "done" : "fault") }, (r[3] ? "Passed" : "Not passed") + (r[4] != null ? ", " + r[4] + " min" : "")) : el("span", { className: "pill open" }, "Waiting")));
+      td.append(box); tr.append(td);
+      if (a[0] && a[1] && a[0][3] && a[1][3]) quals.push(pname);
+    }
+    const all = PROBES.every(p => find(id, p[0], 1) && find(id, p[0], 2));
+    tr.append(el("td", {}, quals.length ? quals.join(", ") : all ? "Nothing" : el("span", { className: "wait" }, "Not known yet")));
+    body.append(tr);
+  }
+  grid.append(el("thead", {}, head), body);
+}
+probeGrid("haikugrid", [["haiku", "Claude Haiku 5.5", "cloud model, on its own"]], HAIKU_RUNS, "Benchmark model");
+probeGrid("probegrid", [["Qwen4-35B-A3B-Loom", "Qwen4-35B-A3B Loom", "the model that built the app"], ["Qwen3-Coder-Next-GGUF", "Qwen3-Coder-Next", ""], ["Gemma-4-31B-it-GGUF", "Gemma-4-31B", ""]], PROBE_RUNS, "Model on the Halo");
+document.getElementById("teamdone").textContent = PROBE_RUNS.length;
+
+// Team tab drawings: pause buttons, and the jobs that move between the computers and the waiting tray.
+(function () {
+  document.querySelectorAll("[data-pause]").forEach(b => b.addEventListener("click", () => {
+    const f = document.getElementById(b.dataset.pause), still = !f.classList.contains("still");
+    f.classList.toggle("still", still); b.setAttribute("aria-pressed", String(still)); b.textContent = still ? "Play" : "Pause"; }));
+  const JOBS = ["Organiser and joiner", "Web client", "Backend", "Location engine"];
+  const grid = document.getElementById("teamgrid"), tray = document.getElementById("jobtray"), cap = document.getElementById("teamcap");
+  const chips = JOBS.map((j, i) => { const c = document.createElement("span"); c.className = "job"; c.textContent = j; grid.querySelector('[data-slot="' + i + '"]').append(c); return c; });
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let touched = false;
+  function setTeam(state) {
+    const before = chips.map(c => c.getBoundingClientRect());
+    chips.forEach((c, i) => (state === "brief" ? grid.querySelector('[data-slot="' + i + '"]') : tray).append(c));
+    grid.dataset.state = state;
+    document.querySelectorAll("[data-team]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.team === state)));
+    cap.textContent = state === "brief" ? "The brief gives each computer a job before anything is measured, and every builder the same small model."
+      : "Now every job starts unassigned. A computer earns one only by passing that job's probe twice, with whichever model does it best. Some computers may end up as checkers, or with nothing.";
+    if (calm || !chips[0].animate) return;
+    chips.forEach((c, i) => { const now = c.getBoundingClientRect(), dx = before[i].left - now.left, dy = before[i].top - now.top;
+      if (dx || dy) c.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 900, delay: i * 120, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); });
+  }
+  document.querySelectorAll("[data-team]").forEach(b => b.addEventListener("click", () => { touched = true; setTeam(b.dataset.team); }));
+  // Shown once by itself, the first time the drawing scrolls into view: the brief, then the change.
+  if (!calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!touched) setTeam("measured"); }, 2200); } }, { threshold: .6 });
+    io.observe(document.getElementById("fig-team"));
+  }
 })();
 </script>
 <!-- visit counter -->
