@@ -197,6 +197,19 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
 .fig.still *, .fig.still *::before { animation-play-state: paused !important; }
 .rehshot { max-width: 30rem; }
 .teamrace .lane { margin: .3rem 0; } .teamrace .lanetrack { height: 1.8rem; } .teamrace .seg, .teamrace .flag, .teamrace .gap { line-height: 1.8rem; } .teamrace .lanename { font-size: .95rem; } .teamrace .lanename small { display: inline; margin-left: .3rem; }
+.plan3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .5rem; align-items: stretch; }
+.pstage { border: 1.5px solid var(--rule); border-radius: 8px; padding: .7rem .8rem; opacity: .72; transition: opacity .5s, border-color .5s, box-shadow .5s; min-width: 0; }
+.pstage.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pstage h3 { margin: 0 0 .2rem; font-size: 1.08rem; } .pnum { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--card); font-weight: 700; margin-right: .35rem; }
+.pwho { color: var(--muted); font-size: .93rem; margin: 0 0 .5rem; }
+.pseats { display: grid; gap: .3rem; }
+.pseat { display: grid; grid-template-columns: 7.2rem 1fr; gap: .4rem; align-items: center; font-size: .9rem; }
+.pseat b { display: block; border-radius: 5px; padding: .28rem .5rem; border: 1.5px dashed var(--rule); color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .25s, color .25s, border-color .25s; }
+.pseat b.k-cloud { background: var(--bar-cloud); border: 1.5px solid var(--bar-cloud); color: #10181a; } .pseat b.k-local { background: var(--bar); border: 1.5px solid var(--bar); color: #10181a; }
+.pmark { margin: .6rem 0 0; font-size: .9rem; border-top: 1px solid var(--rule); padding-top: .45rem; }
+.parrow { display: grid; place-items: center; color: var(--muted); font-size: .8rem; text-align: center; width: 4.2rem; } .parrow i { font-style: normal; font-size: 1.6rem; line-height: 1; color: var(--rule); transition: color .4s, transform .4s; } .parrow.on i { color: var(--accent); transform: translateX(.3rem); }
+@media (max-width: 60rem) { .plan3 { grid-template-columns: 1fr; } .parrow { width: auto; grid-auto-flow: column; gap: .5rem; justify-content: start; } .parrow i { transform: rotate(90deg); } .parrow.on i { transform: rotate(90deg) translateX(.2rem); } }
+@media (prefers-reduced-motion: reduce) { .pstage { opacity: 1; transition: none; } .pseat b, .parrow i { transition: none; } }
 .teamrace .lanesep { border-top: 1px solid var(--rule); margin: .6rem 0; } .seg.stage { background: var(--bar-cloud); }
 @media (max-width: 48rem) { .teamrace .flag.far { left: auto !important; right: .2rem; padding: 0 .4rem; background: var(--card); border-radius: 4px; top: .2rem; bottom: .2rem; line-height: 1.4rem; } }
 
@@ -489,8 +502,43 @@ table.plain { min-width: 40rem; } table.tmgrid { min-width: 46rem; } table.tmgri
 <section>
   <h2>Can a team build the app faster, better or both, through parallel work and specialization?</h2>
   <p class="prose">One model on one computer has built the foxhunt app five times. The question on this tab is whether several models working at the same time reach a finished and working app sooner, and whether giving each job to the model best fitted for it makes the app better. The work has two halves. A team of Claude Haiku 5.5 agents, a cloud model, goes first and sets the benchmark. The home computers are then measured against that mark, each job going to whichever model and computer shows it can do it.</p>
-  <p class="prose">The tab runs in the order the work did: why we wanted to try it, how the approach was arrived at, why the trial tasks (probes) exist and what their results decide, then the results themselves: the probes first, then the first team build. It ends with what the team build says about planning an app in layers against "vibe coding".</p>
+  <p class="prose">The tab runs in the order the work did: why we wanted to try it, how the approach was arrived at, why the trial tasks (probes) exist and what their results decide, then the results themselves: the probes first, then the first team build. Before all of that comes the plan the whole test now follows, in three stages. It ends with what the team build says about planning an app in layers against "vibe coding".</p>
   <p class="statusline" id="teamstatus"><b>Where it stands, 29 December 2026.</b> The first team build is done. A team of Claude Haiku agents rebuilt the first app in 31 minutes, against 1 hour 20 minutes for one Haiku alone, at two and a half times the cost and with four faults at the first check against one. That settles one thing: working in parallel saves clock time. The saving comes from the task list, where six groups of tasks do not wait on each other, and not from where the models run, so it holds for home computers as much as for the cloud as long as each builder has a computer to itself. Still open for the home team: how much is saved, what the joins cost in faults, and which model is fit for which job. The probes that answer the last question have been passed by Haiku; the round on the Halo is queued behind other tests and has not started.</p>
+</section>
+
+<section>
+  <h2>The plan in three stages: the best cloud team, then mixed teams, then the home computers alone</h2>
+  <p class="prose">The team test is now laid out as three stages, set on 30 December 2026. Stage 1 finds the strongest team that cloud models can make: every Claude model tries out for every job on the team, the best one for each job is picked, and that team builds the app. Stage 2 swaps home computers into the jobs they have shown they can do and keeps cloud models in the rest. Stage 3 is the home computers with no cloud model at all. Each stage is measured the same way, and the result of each stage is the mark the next one is held against. That way a slow or faulty result at home can be read for what it is: the distance from the best that could be done, job by job.</p>
+  <figure class="fig" id="fig-plan">
+    <div class="figbar"><b>Three stages, each one the mark for the next</b><button type="button" data-pause="fig-plan" aria-pressed="false">Pause</button></div>
+    <div class="plan3" id="plan3">
+      <div class="pstage" data-s="1"><h3><span class="pnum">1</span>The best cloud team</h3><p class="pwho">Every Claude model tries out for every job. The best for each job gets it.</p><div class="pseats"><div class="pseat"><span>Location engine</span><b>to be chosen</b></div><div class="pseat"><span>Backend</span><b>to be chosen</b></div><div class="pseat"><span>Web client</span><b>to be chosen</b></div><div class="pseat"><span>Integration</span><b>to be chosen</b></div><div class="pseat"><span>Checker</span><b>to be chosen</b></div></div><p class="pmark">Measured: clock time, cost in dollars, faults at the first check.</p></div>
+      <div class="parrow"><i aria-hidden="true">➜</i><span>its result is the mark to beat</span></div>
+      <div class="pstage" data-s="2"><h3><span class="pnum">2</span>Mixed teams</h3><p class="pwho">Home computers take the jobs they qualify for. Cloud models keep the rest.</p><div class="pseats"><div class="pseat"><span>Location engine</span><b>to be chosen</b></div><div class="pseat"><span>Backend</span><b>to be chosen</b></div><div class="pseat"><span>Web client</span><b>to be chosen</b></div><div class="pseat"><span>Integration</span><b>to be chosen</b></div><div class="pseat"><span>Checker</span><b>to be chosen</b></div></div><p class="pmark">Measured the same way, with electricity added for the home computers.</p></div>
+      <div class="parrow"><i aria-hidden="true">➜</i><span>its result is the mark to beat</span></div>
+      <div class="pstage" data-s="3"><h3><span class="pnum">3</span>Home computers alone</h3><p class="pwho">Every job goes to a model running at home. No cloud model takes part.</p><div class="pseats"><div class="pseat"><span>Location engine</span><b>to be chosen</b></div><div class="pseat"><span>Backend</span><b>to be chosen</b></div><div class="pseat"><span>Web client</span><b>to be chosen</b></div><div class="pseat"><span>Integration</span><b>to be chosen</b></div><div class="pseat"><span>Checker</span><b>to be chosen</b></div></div><p class="pmark">Measured the same way. Cost is electricity only.</p></div>
+    </div>
+    <p class="legend" style="margin-top:.7rem"><span><i style="background:var(--bar-cloud)"></i>a cloud model trying out</span><span><i style="background:var(--bar)"></i>a home model trying out</span><span>dashed box: nobody chosen yet</span></p>
+    <figcaption id="plancap"><b>A drawing of the plan, not a result.</b> The names moving through the boxes are the candidates for each job. No job has been given to anyone yet.</figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card by-claude"><span class="pill">Stage 1: started</span><h3>The best cloud team</h3><p>Claude Haiku 5.5 has tried out for all five jobs. Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.2 are queued for the same five trial tasks. Two all-Haiku team builds have run, and an all-Sonnet team build is queued; they show what a team of one model does before the jobs are shared out among several.</p></div>
+    <div class="card by-local"><span class="pill">Stage 2: not started</span><h3>Mixed teams</h3><p>It waits on the home computers' own tryouts. Three models on the Halo are queued for the same trial tasks behind other tests. A job goes to a home model only if it passes both attempts; any job no home model passes stays with the cloud model that won it in stage 1.</p></div>
+    <div class="card by-local"><span class="pill">Stage 3: not started</span><h3>Home computers alone</h3><p>The hardest stage. Any job no home model qualifies for has to be filled anyway, by the nearest miss, and the result will show what that costs. The Halo runs one model at a time, so its jobs take turns; the Macs can work beside it.</p></div>
+  </div>
+  <h3 style="margin-top:1.2rem">Stage 1 tryouts so far: every Claude model, every job</h3>
+  <p class="prose">Each cell is two attempts at that job's trial task, scored by the same program on the Halo. A model qualifies for a job only when both attempts pass. Where more than one model qualifies, the quickest to a passing result gets the job; cost is reported beside it.</p>
+  <div class="scroll"><table class="plain" style="min-width:36rem">
+    <thead><tr><th>Job</th><th>Claude Haiku 5.5</th><th>Claude Sonnet 5.5</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th></tr></thead>
+    <tbody>
+      <tr><td>Location engine</td><td><span class="pill done">2 of 2 passed</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td></tr>
+      <tr><td>Backend</td><td>1 of 2 passed</td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td></tr>
+      <tr><td>Web client</td><td><span class="pill done">2 of 2 passed</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td></tr>
+      <tr><td>Integration</td><td><span class="pill done">2 of 2 passed</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td></tr>
+      <tr><td>Checker</td><td><span class="pill done">2 of 2 passed</span>, judged by a person</td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td><td><span class="pill">Queued</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Haiku's results are from 29 December 2026 and are set out in full under Probe results below. By the rule, Haiku does not qualify for the backend job: one of its two attempts did not pass.</p>
 </section>
 
 <section>
@@ -1053,6 +1101,26 @@ probeGrid("haikugrid", [["haiku", "Claude Haiku 5.5", "cloud model, on its own"]
 probeGrid("probegrid", [["Qwen4-35B-A3B-Loom", "Qwen4-35B-A3B Loom", "the model that built the app"], ["Qwen3-Coder-Next-GGUF", "Qwen3-Coder-Next", ""], ["Gemma-4-31B-it-GGUF", "Gemma-4-31B", ""]], PROBE_RUNS, "Model on the Halo");
 document.getElementById("teamdone").textContent = PROBE_RUNS.length;
 
+// The three-stage plan: candidates move through each stage's jobs in turn. A drawing of the plan; it shows no results.
+(function () {
+  const fig = document.getElementById("fig-plan"), stages = [...fig.querySelectorAll(".pstage")], arrows = [...fig.querySelectorAll(".parrow")], cap = document.getElementById("plancap");
+  const CLOUD = ["Haiku 5.5", "Sonnet 5.5", "Opus 5.5", "Fable 5.2"].map(n => [n, "k-cloud"]), LOCAL = ["Qwen4-35B", "Qwen3-Coder", "Gemma-4-31B"].map(n => [n, "k-local"]);
+  const POOL = [CLOUD, [CLOUD[0], LOCAL[0], CLOUD[1], LOCAL[1], CLOUD[3], LOCAL[2], CLOUD[2]], LOCAL];
+  const CAPS = ["Stage 1: every Claude model tries out for every job.", "Stage 2: home models try out for the same jobs; a cloud model keeps any job they do not pass.", "Stage 3: only home models are left to fill the jobs."];
+  const NOTE = "<b>A drawing of the plan, not a result.</b> ", END = " The names are candidates. No job has been given to anyone yet.";
+  const rest = b => { b.className = ""; b.textContent = "to be chosen"; };
+  let t = 0;
+  function tick() {
+    if (fig.classList.contains("still")) return;
+    const s = Math.floor(t / 9) % 3, k = t % 9;
+    stages.forEach((st, i) => { st.classList.toggle("on", i === s); if (i !== s) st.querySelectorAll(".pseat b").forEach(rest); });
+    arrows.forEach((a, i) => a.classList.toggle("on", i === s && k >= 7));
+    stages[s].querySelectorAll(".pseat b").forEach((b, j) => { if (k >= 7) return rest(b); const c = POOL[s][(k + j) % POOL[s].length]; b.className = c[1]; b.textContent = c[0]; });
+    cap.innerHTML = NOTE + CAPS[s] + END; t++;
+  }
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { stages.forEach(st => st.classList.add("on")); return; }
+  tick(); setInterval(tick, 1100);
+})();
 // Team tab drawings: pause buttons, and the jobs that move between the computers and the waiting tray.
 (function () {
   document.querySelectorAll("[data-pause]").forEach(b => b.addEventListener("click", () => {
